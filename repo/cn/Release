@@ -1,0 +1,25 @@
+Origin: lgyz源
+Label: lgyz源
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: 自研&搬运插件源 (cn mirror)
+Date: Fri, 04 Dec 2026 12:58:07 +0000
+MD5Sum:
+ 27c9deb39c0de0a96d72f793eee8fb77            28076 Packages
+ b253f114d747a5a8101bbfb28a4fbaa1             7843 Packages.bz2
+ e3911ace108858063da9a3f18bd094f2             8247 Packages.gz
+SHA1:
+ 407ce2d409a1224af2b1da45b7365cc567e44a2c            28076 Packages
+ 08dbfd619f53d9fc5d42a2755b391f9de202813f             7843 Packages.bz2
+ f2247a28787eccbe9a133def92c1c314cf841fea             8247 Packages.gz
+SHA256:
+ 28ee9bdbd6e98b4f04357f9393abcdb6680aa45b31e2bf3ec8ed3af6dd2ce59a            28076 Packages
+ 876afaba48e57566846544cf304bcb005a41e3153587951d1139eda25a77bc30             7843 Packages.bz2
+ 7679958f546983b81c10317fbda17f7f4f3b815cfb5b5364fc084dab428e909a             8247 Packages.gz
+SHA512:
+ ab93f7300fa6e05dafb5052a07eb312ac78a2208e62af2aa8a2ba828372a3c3f08e37405497cf0bab68c56a845cdb486f3212274f640a3fce4ce052caa43d221            28076 Packages
+ 1296591f7e41a811df68e489abd9fea94564b0dcdfb13a91fd6ddabad3a4dea8df8087e8a3584addcd36ba090db0ad538cebeb7c3e3bf9ed94ffe05bcd04a806             7843 Packages.bz2
+ d46bbe20f50b07fd3460a326df8053f0cbb846156b83c2bb781bd61d16bee47f2ea500c955f175a9e6103882893d2680a56a76cb3a2e6bbff2d9a7e6880ea059             8247 Packages.gz

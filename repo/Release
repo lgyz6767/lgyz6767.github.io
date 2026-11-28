@@ -1,0 +1,25 @@
+Origin: lgyz源
+Label: lgyz源
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: 自研&搬运插件源
+Date: Fri, 04 Dec 2026 12:58:05 +0000
+MD5Sum:
+ 6b30894572b9ca7396f7b049fd036775            24692 Packages
+ ee45b1f5eaf1bcd0801bbad1169d33fe             7740 Packages.bz2
+ da1d2f42941e796fe70db547cf121f1a             8161 Packages.gz
+SHA1:
+ 14a61721cf47ca67c3be70e37a60060abff98f45            24692 Packages
+ 8d5d8e3373b288a91bc8f1f09acb4e60cd72a34b             7740 Packages.bz2
+ 10b8ca56775143bd9db61736e4cd08888473f918             8161 Packages.gz
+SHA256:
+ 6a81e55246ec57d4d8a604ddcd8d3f512230aaf83b3e7f3cb9926220b1b373a5            24692 Packages
+ 7ae103418fb5199767f3ee050d7cb5f4424fa3ffd0f6cdd6138899d32b4bfba0             7740 Packages.bz2
+ cba2b115dd22ee8548c1534d1bd4c147e0bc71e7ce120d695a23f618ccec6a78             8161 Packages.gz
+SHA512:
+ a4e2e9309ace1076aebac90726e42b4112017970b09e1243b0ef79f9d7a6dc9f3317f15a9e66416e0ef45067218b950d3a3c67ae93137fb1bb0b368db81bb48c            24692 Packages
+ c693ac969d74bc5e9ec3a25a0e82113ac0d74e8b423ab1800166bb56030fd9dd443b22c344abc0d5fae4d8f91ba0d35d0ecf6cc4c8db3384598e0ed32cb3c36c             7740 Packages.bz2
+ 1b50bdf99c9acff0cf77bffd786091c3f156496655e267e0391bcb8ce83e0aa4331a58a23ce53eb5c7c0eadb0c94b1479bcf91c805aec0451ded0121c1d61f04             8161 Packages.gz
