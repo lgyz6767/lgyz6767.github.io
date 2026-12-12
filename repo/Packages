@@ -631,3 +631,50 @@ Tag: compatible::ios15
 Author: lgyz6767
 Name: LS Tab Slide for Sileo
 
+Package: com.lgyz.mtfile
+Version: 1.2.0-36
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64.deb
+Size: 3618364
+MD5sum: 318861470d5870f6674246674ee261cd
+SHA1: 24dae7d3952822f4155ab14456200cdb2bea63e9
+SHA256: 0a8de373d084e092297439a05b5b7c334cc2e5766eee3e11c2e2489c651c5f80
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器
+
+Package: com.lgyz.mtfile
+Version: 1.2.0-36
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64e.deb
+Size: 3667306
+MD5sum: f7309c61dcc876bd290c8e958d9b2389
+SHA1: 7235ffcc02353aaa70d7d9bbeeb6e1c0d84f3549
+SHA256: 8a2a44b0f0abe406ce624532b2e99cb5ebd3526f8e22ea177218535a7ddf856d
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器（roothide）
+
+Package: com.lgyz.mtfile
+Version: 1.2.0-36
+Architecture: iphoneos-arm
+Maintainer: lgyz
+Depends: firmware (>= 12.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm.deb
+Size: 3599142
+MD5sum: f3047c97bf323a3f5f23a67dc552c3cc
+SHA1: 70cd21d008b523fe431a2c14978a942393d81a5a
+SHA256: 89fe172b0a44dae2c6a09d6776387c6e05d8bf0e2cfe1ca5ce3c29c4fc7bebb4
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器
