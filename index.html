@@ -262,9 +262,10 @@
         .icon-btn.translated { background: #1B9E93; color: #fff; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .btn-get {
+            display: inline-flex; align-items: center; justify-content: center; line-height: 1;
             white-space: nowrap; text-align: center; text-decoration: none; border: 0; cursor: pointer;
             background: linear-gradient(180deg, #33BBAD, #1F9D91); color: #fff;
-            font-size: 17px; font-weight: 600; padding: 11px 24px; border-radius: 999px;
+            font-size: 17px; font-weight: 600; height: 44px; padding: 0 24px; border-radius: 999px;
             box-shadow: 0 2px 8px rgba(31,157,145,0.25);
         }
         .btn-get:active { opacity: 0.82; }
@@ -275,8 +276,8 @@
             .pkg-head .hero-name { font-size: 20px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
             .pkg-head .hero-author { font-size: 15px; margin-top: 4px; }
             .head-actions { gap: 8px; }
-            .btn-get { padding: 0 14px; font-size: 15px; height: 36px; }
-            .icon-btn { width: 34px; height: 34px; }
+            .btn-get { padding: 0 14px; font-size: 15px; height: 36px; line-height: 1; }
+            .icon-btn { width: 36px; height: 36px; }
             .icon-btn svg { width: 20px; height: 20px; }
         }
 
