@@ -195,7 +195,7 @@
         .mirror-tag.active { background: rgba(255, 59, 48, 0.1); color: #FF3B30; font-weight: 600; }
         .mirror-tag.success { background: var(--blue-light); color: var(--blue); font-weight: 600; }
 
-        /* ========== 详情弹窗（仿 Sileo 软件包页） ========== */
+        /* ========== 详情页（Sileo 版式） ========== */
         .detail-overlay {
             position: fixed; inset: 0; background: #FFFFFF; z-index: 1000;
             opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease;
@@ -204,67 +204,119 @@
         .detail-sheet {
             background: #FFFFFF; width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
             transform: translateX(100%); transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
-            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
         }
         .detail-overlay.active .detail-sheet { transform: translateX(0); }
 
-        /* 顶部导航条 */
+        /* 顶部悬浮按钮 */
         .sheet-nav {
-            position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
-            max-width: 640px; margin: 0 auto;
-            padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 10px; background: rgba(255,255,255,0.92);
+            position: sticky; top: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between;
+            padding: calc(env(safe-area-inset-top, 0px) + 6px) 16px 6px; pointer-events: none;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sheet-nav > * { pointer-events: auto; }
+        .sheet-nav.scrolled {
+            background: rgba(255,255,255,0.94);
             backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 0.5px solid rgba(0,0,0,0.08);
+            box-shadow: 0 0.5px 0 rgba(60,60,67,0.18);
         }
-        .sheet-nav .nav-back { display: flex; align-items: center; gap: 2px; color: var(--blue); font-size: 17px; cursor: pointer; background: none; border: 0; padding: 4px 6px; font-family: inherit; }
-        .sheet-nav .nav-back svg { width: 20px; height: 20px; stroke-width: 2.4; }
-        .sheet-nav .nav-title { font-size: 17px; font-weight: 600; color: var(--text-main); }
-        .sheet-nav .nav-more { color: var(--blue); font-size: 17px; padding: 4px 8px; background: none; border: 0; cursor: pointer; letter-spacing: 1px; }
+        .nav-circle {
+            width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+            background: rgba(0,0,0,0.28); color: #FFFFFF;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s;
+        }
+        .sheet-nav.scrolled .nav-circle { background: rgba(120,120,128,0.14); color: var(--text-main); }
+        .nav-circle svg { width: 20px; height: 20px; stroke-width: 2.6; }
+        .nav-circle.more { font-size: 18px; letter-spacing: 1px; font-weight: 700; padding-bottom: 6px; }
 
-        .sheet-body { max-width: 640px; margin: 0 auto; padding: 18px 20px 40px; }
-
-        /* 头部：图标 + 名称 + 获取 */
-        .pkg-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-        .pkg-hero .hero-icon { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; background: #EDEDF0; border: 0.5px solid rgba(0,0,0,0.06); flex: 0 0 auto; }
-        .pkg-hero .hero-text { flex: 1; min-width: 0; }
-        .pkg-hero .hero-name { font-size: 20px; font-weight: 700; color: var(--text-main); line-height: 1.25; letter-spacing: -0.3px; }
-        .pkg-hero .hero-author { font-size: 13px; color: var(--text-sub); margin-top: 3px; }
+        /* 头图 + 包信息 */
+        .hero-banner {
+            margin-top: calc(-50px - env(safe-area-inset-top, 0px));
+            height: calc(150px + env(safe-area-inset-top, 0px));
+            background: linear-gradient(165deg, #1B9E93 0%, #2FB3A6 40%, #62DCCB 100%);
+        }
+        .pkg-head { background: #FFFFFF; max-width: 640px; margin: 0 auto; padding: 22px 20px 16px; display: flex; align-items: flex-start; gap: 14px; }
+        .pkg-head .hero-icon { width: 92px; height: 92px; border-radius: 20px; object-fit: cover; background: #EDEDF0; flex: 0 0 auto; }
+        .pkg-head .head-info { flex: 1; min-width: 0; padding-top: 4px; }
+        .pkg-head .hero-name { font-size: 26px; font-weight: 700; color: var(--text-main); line-height: 1.2; letter-spacing: -0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pkg-head .hero-author { font-size: 17px; color: #8E8E93; margin-top: 7px; }
+        .head-actions { display: flex; align-items: center; gap: 10px; padding-top: 8px; flex: 0 0 auto; }
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+            background: rgba(35,167,155,0.12); color: #1B9E93;
+            display: flex; align-items: center; justify-content: center; transition: transform 0.15s, background 0.15s;
+        }
+        .icon-btn:active { transform: scale(0.92); }
+        .icon-btn svg { width: 23px; height: 23px; }
+        .icon-btn.loading svg { animation: spin 0.9s linear infinite; }
+        .icon-btn.translated { background: #1B9E93; color: #fff; }
+        @keyframes spin { to { transform: rotate(360deg); } }
         .btn-get {
-            flex: 0 0 auto; white-space: nowrap; text-align: center; text-decoration: none;
-            background: var(--blue); color: #fff; font-size: 15px; font-weight: 600;
-            padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer;
-            transition: opacity 0.15s;
+            white-space: nowrap; text-align: center; text-decoration: none; border: 0; cursor: pointer;
+            background: linear-gradient(180deg, #33BBAD, #1F9D91); color: #fff;
+            font-size: 17px; font-weight: 600; padding: 11px 24px; border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(31,157,145,0.25);
         }
-        .btn-get:active { opacity: 0.75; }
-        .btn-get.disabled { background: rgba(120,120,128,0.16); color: var(--text-sub); pointer-events: none; }
+        .btn-get:active { opacity: 0.82; }
+        .btn-get.disabled { background: rgba(120,120,128,0.16); color: var(--text-sub); box-shadow: none; pointer-events: none; }
+        @media (max-width: 430px) {
+            .pkg-head { gap: 12px; padding: 20px 16px 14px; }
+            .pkg-head .hero-icon { width: 72px; height: 72px; border-radius: 16px; }
+            .pkg-head .hero-name { font-size: 20px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+            .pkg-head .hero-author { font-size: 15px; margin-top: 4px; }
+            .head-actions { gap: 8px; padding-top: 4px; }
+            .btn-get { padding: 0 14px; font-size: 15px; height: 36px; }
+            .icon-btn { width: 34px; height: 34px; }
+            .icon-btn svg { width: 20px; height: 20px; }
+        }
+
+        /* 选项卡 */
+        .tabs { display: flex; background: #fff; max-width: 640px; margin: 0 auto; padding: 0 12px; border-bottom: 0.5px solid rgba(60,60,67,0.18); }
+        .tab {
+            flex: 1; padding: 13px 0 12px; background: none; border: 0; cursor: pointer; font-family: inherit;
+            font-size: 18px; font-weight: 600; color: #8E8E93; position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab.active { color: #1B9E93; }
+        .tab.active::after {
+            content: ''; position: absolute; left: 12%; right: 12%; bottom: 0; height: 3px;
+            background: #1B9E93; border-radius: 3px 3px 0 0;
+        }
+
+        .tab-panel { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+        .tab-panel[hidden] { display: none; }
+
+        .pkg-desc { font-size: 18px; line-height: 1.5; color: var(--text-main); padding: 18px 0 16px; white-space: pre-wrap; word-break: break-word; }
+        .pkg-desc.clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+        .desc-toggle { font-size: 16px; color: #1B9E93; background: none; border: 0; padding: 0 0 8px; cursor: pointer; font-family: inherit; }
+        .tr-note { font-size: 12px; color: var(--text-sub); padding: 0 0 10px; }
+        .tr-note.err { color: #D9483B; }
 
         /* 分区 */
-        .sileo-section { margin-top: 26px; }
-        .sileo-section:first-of-type { margin-top: 4px; }
-        .sileo-section h3 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.3px; }
-        .sileo-desc { font-size: 15px; line-height: 1.55; color: var(--text-main); white-space: pre-wrap; word-break: break-word; }
-        .sileo-desc.clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-        .desc-toggle { font-size: 15px; color: var(--blue); margin-top: 4px; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+        .sec { border-top: 0.5px solid rgba(60,60,67,0.18); padding: 14px 0 4px; }
+        .sec h3 { font-size: 22px; font-weight: 700; color: var(--text-main); letter-spacing: -0.4px; margin-bottom: 6px; }
 
-        /* 行列表 */
-        .row-list { border-radius: 12px; overflow: hidden; background: #FFFFFF; }
         .row {
-            display: flex; align-items: center; gap: 10px; padding: 11px 0;
+            display: flex; align-items: center; gap: 12px; padding: 12px 0;
             border-bottom: 0.5px solid rgba(60,60,67,0.14);
-            font-size: 15px; color: var(--text-main); text-decoration: none;
+            font-size: 17px; color: var(--text-main); text-decoration: none;
         }
         .row:last-child { border-bottom: 0; }
         .row:active { opacity: 0.6; }
-        .row .row-main { flex: 1; min-width: 0; }
-        .row .row-title { font-size: 15px; color: var(--text-main); }
-        .row .row-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; font-family: ui-monospace, monospace; }
-        .row .row-value { font-size: 14px; color: var(--text-sub); text-align: right; word-break: break-all; max-width: 58%; }
-        .row .chev { width: 8px; height: 13px; flex: 0 0 auto; color: rgba(60,60,67,0.3); }
         .row.plain { cursor: default; }
         .row.plain:active { opacity: 1; }
-        .badge-new { font-size: 11px; font-weight: 600; color: #0062CC; background: rgba(0,122,255,0.12); padding: 1px 7px; border-radius: 999px; }
+        .row .row-main { flex: 1; min-width: 0; }
+        .row .row-title { font-size: 17px; color: var(--text-main); }
+        .row .row-sub { font-size: 13.5px; color: var(--text-sub); margin-top: 3px; font-family: ui-monospace, monospace; }
+        .row .row-value { font-size: 16px; color: #8E8E93; text-align: right; max-width: 62%; word-break: break-all; }
+        .row .row-value.teal { color: #1B9E93; }
+        .row .chev { width: 9px; height: 15px; flex: 0 0 auto; color: #C4C4C6; }
+        .order-label { font-size: 16px; color: #8E8E93; flex: 0 0 auto; }
+        .src-icon { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; background: #EDEDF0; flex: 0 0 auto; }
+        .src-name { color: #1B9E93; font-size: 18px; }
+        .badge-new { font-size: 11px; font-weight: 600; color: #fff; background: #1B9E93; padding: 1px 7px; border-radius: 999px; }
 
-        .sheet-foot { text-align: center; font-size: 12px; color: var(--text-sub); padding: 26px 0 10px; font-family: ui-monospace, monospace; }
+        .sheet-foot { text-align: center; font-size: 14px; color: #A1A1A6; padding: 26px 0 8px; }
 
         .footer { text-align: center; padding: 32px 0 0; font-size: 12px; color: var(--text-sub); }
 
@@ -292,18 +344,6 @@
         }
         .arch-tab .arch-count { font-size: 10.5px; opacity: 0.55; margin-left: 2px; }
     
-        /* ========== 版本列表 ========== */
-        .ver-list { display: flex; flex-direction: column; gap: 6px; }
-        .ver-row {
-            display: flex; align-items: center; gap: 8px; text-decoration: none;
-            background: rgba(120,120,128,0.08); border-radius: 10px; padding: 10px 12px;
-            color: var(--text-main); font-size: 13px;
-        }
-        .ver-row:active { background: rgba(120,120,128,0.16); }
-        .ver-num { font-weight: 600; font-family: ui-monospace, monospace; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
-        .ver-badge { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: rgba(0,122,255,0.12); color: #0062CC; font-family: -apple-system, sans-serif; }
-        .ver-sub { flex: 1; font-size: 11.5px; color: var(--text-sub); }
-        .ver-dl { font-size: 12px; color: var(--blue); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -453,14 +493,26 @@
         const detailSheet = document.getElementById('detailSheet');
 
         // 没有可用图标时，用包名首字生成一个渐变方块，比灰色方块好看也不占带宽
-        function letterIcon(name) {
+        const ICON_PALETTE = [
+            ['#FFCC33', '#F5A623'],  // 黄
+            ['#5AC8FA', '#0A84FF'],  // 蓝
+            ['#AF8CFF', '#7B5BEA'],  // 紫
+            ['#5FE0A8', '#1FA97B'],  // 绿
+            ['#FF9F8E', '#F0614F'],  // 橙红
+            ['#7FD3E8', '#2AA6C4']   // 青
+        ];
+        function letterIcon(name, seed) {
             const ch = String(name || '?').trim().charAt(0).toUpperCase();
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA0A6"/><stop offset="1" stop-color="#5F6368"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#g)"/><text x="64" y="84" font-family="-apple-system,Helvetica,Arial" font-size="56" font-weight="600" fill="#ffffff" text-anchor="middle">${ch}</text></svg>`;
+            const key = String(seed || name || '');
+            let h = 0;
+            for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+            const [c1, c2] = ICON_PALETTE[Math.abs(h) % ICON_PALETTE.length];
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#g)"/><text x="64" y="86" font-family="-apple-system,Helvetica,Arial" font-size="58" font-weight="700" fill="#ffffff" text-anchor="middle">${ch}</text></svg>`;
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
         function iconFor(pkg, name) {
-            return escapeAttr(pkg.iconUrl || letterIcon(name || pkg.name));
+            return escapeAttr(pkg.iconUrl || letterIcon(name || pkg.name, pkg.id));
         }
 
         const PLACEHOLDER_ICON = `data:image/svg+xml,${encodeURIComponent(`
@@ -869,7 +921,7 @@
                 const verCount = g.variants.filter(v => catOf(v.arch) === currentCat).length;
                 return `
                 <div class="package-card" onclick="openDetail('${escapeAttr(g.id)}')">
-                    <img class="pkg-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" loading="lazy" onerror="this.src='${letterIcon(latest.name || g.name)}'; this.onerror=null;">
+                    <img class="pkg-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" loading="lazy" onerror="this.src='${letterIcon(latest.name || g.name, g.id)}'; this.onerror=null;">
                     <div class="pkg-info">
                         <div class="pkg-name">${escapeHtml(latest.name || g.name)}</div>
                         <div class="pkg-id">${escapeHtml(g.id)}</div>
@@ -917,94 +969,195 @@
                 .filter(v => catOf(v.arch) === cat.id)
                 .sort((a, b) => cmpVersion(b.version, a.version));
 
-            // 描述折叠
             const desc = g.description || '暂无描述';
-            const longDesc = desc.length > 140;
-            const descHtml = `
-                <div class="sileo-desc ${longDesc ? 'clamped' : ''}" id="pkgDesc">${escapeHtml(desc)}</div>
-                ${longDesc ? `<button class="desc-toggle" onclick="toggleDesc(this)">展开</button>` : ''}`;
+            const longDesc = desc.length > 220;
 
-            // 版本历史
             const verRows = versions.map((v, i) => `
                 <a class="row" href="${escapeAttr(v.downloadUrl || '#')}" ${v.downloadUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;" style="opacity:0.5;"'}>
                     <div class="row-main">
                         <div class="row-title">${escapeHtml(v.version)}${i === 0 ? ' <span class="badge-new">最新</span>' : ''}</div>
-                        <div class="row-sub">${escapeHtml(cat.arch)}${v.size ? ' · ' + fmtSize(v.size) : ''}</div>
+                        <div class="row-sub">${escapeHtml(v.arch)}${v.size ? ' · ' + fmtSize(v.size) : ''}</div>
                     </div>
-                    <span class="row-value" style="color:var(--blue);font-weight:600;">下载</span>
+                    <span class="row-value teal">下载</span>
                     <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
                 </a>`).join('');
 
             detailSheet.innerHTML = `
-                <div class="sheet-nav">
-                    <button class="nav-back" onclick="closeDetail()">
+                <div class="sheet-nav" id="sheetNav">
+                    <button class="nav-circle" onclick="closeDetail()" aria-label="返回">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        软件包
                     </button>
-                    <div class="nav-title"></div>
-                    <div class="nav-more">···</div>
+                    <button class="nav-circle more" onclick="closeDetail()" aria-label="关闭">···</button>
                 </div>
-                <div class="sheet-body">
-                    <div class="pkg-hero">
-                        <img class="hero-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" onerror="this.src='${letterIcon(latest.name || g.name)}'; this.onerror=null;">
-                        <div class="hero-text">
-                            <div class="hero-name">${escapeHtml(latest.name || g.name)}</div>
-                            <div class="hero-author">${escapeHtml(g.author)} · ${escapeHtml(cat.label)}</div>
-                        </div>
+
+                <div class="hero-banner"></div>
+
+                <div class="pkg-head">
+                    <img class="hero-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" onerror="this.src='${letterIcon(latest.name || g.name, g.id)}'; this.onerror=null;">
+                    <div class="head-info">
+                        <div class="hero-name">${escapeHtml(latest.name || g.name)}</div>
+                        <div class="hero-author">${escapeHtml(g.author)}</div>
+                    </div>
+                    <div class="head-actions">
+                        <button class="icon-btn" id="trBtn" onclick="translateDesc(this)" aria-label="翻译简介">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"></circle><path d="M3 12h18"></path><path d="M12 2.8c2.6 2.5 4 5.8 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.8-4-9.2s1.4-6.7 4-9.2z"></path></svg>
+                        </button>
                         ${latest.downloadUrl
                             ? `<a class="btn-get" href="${escapeAttr(latest.downloadUrl)}" target="_blank" rel="noopener">下载 deb</a>`
                             : `<span class="btn-get disabled">下载 deb</span>`}
                     </div>
-
-                    <div class="sileo-section">
-                        <h3>详情</h3>
-                        ${descHtml}
-                    </div>
-
-                    <div class="sileo-section">
-                        <h3>软件源</h3>
-                        <div class="row-list">
-                            <div class="row plain">
-                                <div class="row-main">
-                                    <div class="row-title">LGYZ's Repo</div>
-                                    <div class="row-sub">lgyz6767.github.io/repo</div>
-                                </div>
-                                <span class="row-value">${escapeHtml(cat.label)}</span>
-                                <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sileo-section">
-                        <h3>版本历史</h3>
-                        <div class="row-list">${verRows || '<div class="sileo-desc">该架构下没有版本</div>'}</div>
-                    </div>
-
-                    <div class="sileo-section">
-                        <h3>信息</h3>
-                        <div class="row-list">
-                            <div class="row plain"><div class="row-main"><div class="row-title">标识符</div></div><span class="row-value" style="font-family:ui-monospace,monospace;font-size:12.5px;">${escapeHtml(g.id)}</span></div>
-                            <div class="row plain"><div class="row-main"><div class="row-title">版本</div></div><span class="row-value">${escapeHtml(latest.version)}</span></div>
-                            <div class="row plain"><div class="row-main"><div class="row-title">架构</div></div><span class="row-value">${escapeHtml(latest.arch)}</span></div>
-                            <div class="row plain"><div class="row-main"><div class="row-title">大小</div></div><span class="row-value">${escapeHtml(fmtSize(latest.size) || '未知')}</span></div>
-                            <div class="row plain"><div class="row-main"><div class="row-title">分类</div></div><span class="row-value">${escapeHtml(g.section)}</span></div>
-                            ${g.homepage ? `<a class="row" href="${escapeAttr(g.homepage)}" target="_blank" rel="noopener"><div class="row-main"><div class="row-title">主页</div></div><span class="row-value" style="color:var(--blue);">${escapeHtml(g.homepage.replace(/^https?:\/\//, ''))}</span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg></a>` : ''}
-                        </div>
-                    </div>
-
-                    <div class="sheet-foot">${escapeHtml(g.id)}</div>
                 </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this,'tabDetail')">详情</button>
+                    <button class="tab" onclick="switchTab(this,'tabVersions')">版本历史</button>
+                </div>
+
+                <div class="tab-panel" id="tabDetail">
+                    <div class="pkg-desc ${longDesc ? 'clamped' : ''}" id="pkgDesc" data-orig="${escapeAttr(desc)}">${escapeHtml(desc)}</div>
+                    ${longDesc ? `<button class="desc-toggle" onclick="toggleDesc(this)">展开</button>` : ''}
+                    <div class="tr-note" id="trNote" hidden>简介由 MyMemory 免费机器翻译，仅供参考</div>
+
+                    <div class="sec">
+                        <h3>软件源</h3>
+                        <div class="row plain">
+                            <img class="src-icon" src="${REPO_BASE}CydiaIcon.png" alt="" onerror="this.style.display='none';">
+                            <div class="row-main"><div class="src-name">lgyz 源</div></div>
+                            <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="sec">
+                        <h3>信息</h3>
+                        <div class="row plain"><span class="order-label">版本</span><div class="row-main"></div><span class="row-value">${escapeHtml(latest.version)}</span></div>
+                        <div class="row plain"><span class="order-label">标识符</span><div class="row-main"></div><span class="row-value" style="font-family:ui-monospace,monospace;font-size:14px;">${escapeHtml(g.id)}</span></div>
+                        <div class="row plain"><span class="order-label">架构</span><div class="row-main"></div><span class="row-value">${escapeHtml(latest.arch)}</span></div>
+                        <div class="row plain"><span class="order-label">大小</span><div class="row-main"></div><span class="row-value">${escapeHtml(fmtSize(latest.size) || '未知')}</span></div>
+                        <div class="row plain"><span class="order-label">分类</span><div class="row-main"></div><span class="row-value">${escapeHtml(g.section)}</span></div>
+                        ${g.homepage ? `<a class="row" href="${escapeAttr(g.homepage)}" target="_blank" rel="noopener"><span class="order-label">主页</span><div class="row-main"></div><span class="row-value teal">${escapeHtml(g.homepage.replace(/^https?:\/\//, ''))}</span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg></a>` : ''}
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="tabVersions" hidden>
+                    <div style="padding-top:12px;"></div>
+                    ${verRows || '<div class="pkg-desc">该架构下没有版本</div>'}
+                </div>
+
+                <div class="sheet-foot">${escapeHtml(g.id)} (${escapeHtml(latest.version)})</div>
             `;
+
+            const nav = document.getElementById('sheetNav');
+            detailSheet.onscroll = () => nav.classList.toggle('scrolled', detailSheet.scrollTop > 40);
 
             detailOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
             detailSheet.scrollTop = 0;
+            nav.classList.remove('scrolled');
+        }
+
+        function switchTab(btn, panelId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+            ['tabDetail', 'tabVersions'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.hidden = (id !== panelId);
+            });
         }
 
         function toggleDesc(btn) {
             const d = document.getElementById('pkgDesc');
             d.classList.toggle('clamped');
             btn.textContent = d.classList.contains('clamped') ? '展开' : '收起';
+        }
+
+        // ===== 简介翻译：MyMemory 免费接口（500 字节/次，做分段 + 本地缓存省额度） =====
+        const TR_CACHE_PREFIX = 'lgyz_tr_v1_';
+
+        function splitForTranslate(text, maxBytes) {
+            const parts = [];
+            let buf = '';
+            const enc = new TextEncoder();
+            const push = () => { if (buf.trim()) parts.push(buf.trim()); buf = ''; };
+            for (const seg of text.split(/(?<=[.!?。！？；;\n])/)) {
+                if (enc.encode(buf + seg).length > maxBytes) {
+                    push();
+                    if (enc.encode(seg).length > maxBytes) {
+                        let cur = '';
+                        for (const ch of seg) {
+                            if (enc.encode(cur + ch).length > maxBytes) { parts.push(cur); cur = ''; }
+                            cur += ch;
+                        }
+                        buf = cur;
+                    } else buf = seg;
+                } else buf += seg;
+            }
+            push();
+            return parts.slice(0, 4); // 最多翻 4 段，别把免费额度烧光
+        }
+
+        async function translateDesc(btn) {
+            const el = document.getElementById('pkgDesc');
+            const note = document.getElementById('trNote');
+            if (!el || btn.classList.contains('loading')) return;
+
+            // 再点一次 = 还原原文
+            if (btn.classList.contains('translated')) {
+                el.textContent = el.dataset.orig || el.textContent;
+                btn.classList.remove('translated');
+                if (note) note.hidden = true;
+                return;
+            }
+
+            const raw = (el.dataset.orig || el.textContent).trim();
+            if (!raw) return;
+            const toZh = !/[\u4e00-\u9fa5]/.test(raw);
+            const pair = toZh ? 'en|zh-CN' : 'zh-CN|en';
+            const cacheKey = TR_CACHE_PREFIX + pair + '_' + hashStr(raw);
+
+            const cached = localStorage.getItem(cacheKey);
+            if (cached) {
+                el.textContent = cached;
+                btn.classList.add('translated');
+                if (note) note.hidden = false;
+                return;
+            }
+
+            btn.classList.add('loading');
+            try {
+                const chunks = splitForTranslate(raw, 460);
+                const out = [];
+                for (const c of chunks) {
+                    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c) + '&langpair=' + encodeURIComponent(pair);
+                    const ac = new AbortController();
+                    const timer = setTimeout(() => ac.abort(), 12000);
+                    let res;
+                    try { res = await fetch(url, { signal: ac.signal }); }
+                    finally { clearTimeout(timer); }
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const j = await res.json();
+                    const t = j && j.responseData && j.responseData.translatedText;
+                    if (!t || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t)) throw new Error(t || '翻译服务返回为空');
+                    out.push(t);
+                }
+                const text = out.join(' ');
+                el.textContent = text;
+                try { localStorage.setItem(cacheKey, text); } catch (e) {}
+                btn.classList.add('translated');
+                if (note) note.hidden = false;
+            } catch (e) {
+                if (note) {
+                    note.hidden = false;
+                    note.classList.add('err');
+                    note.textContent = '翻译失败：' + (e.message || '网络错误') + '（MyMemory 免费额度每天有限，可稍后再试）';
+                }
+            } finally {
+                btn.classList.remove('loading');
+            }
+        }
+
+        function hashStr(s) {
+            let h = 0;
+            for (let i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
+            return Math.abs(h).toString(36);
         }
 
         function closeDetail() {
