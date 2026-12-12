@@ -158,7 +158,7 @@
             transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.2s, background 0.2s;
         }
         .package-card:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.6); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 1); }
-        .package-card .pkg-icon { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; background: rgba(255,255,255,0.8); flex-shrink: 0; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .package-card .pkg-icon { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; background: #EDEDF0; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .package-card .pkg-info { flex: 1; min-width: 0; padding-top: 2px; }
         .package-card .pkg-name { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .package-card .pkg-id { font-size: 12px; color: var(--text-sub); font-family: ui-monospace, monospace; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -195,46 +195,77 @@
         .mirror-tag.active { background: rgba(255, 59, 48, 0.1); color: #FF3B30; font-weight: 600; }
         .mirror-tag.success { background: var(--blue-light); color: var(--blue); font-weight: 600; }
 
-        /* ========== 详情弹窗 ========== */
+        /* ========== 详情弹窗（仿 Sileo 软件包页） ========== */
         .detail-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease;
             display: flex; align-items: flex-end; justify-content: center;
         }
         .detail-overlay.active { opacity: 1; visibility: visible; }
         .detail-sheet {
-            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%);
-            width: 100%; max-width: 560px; max-height: 85vh; border-radius: 28px 28px 0 0; padding: 24px 20px 32px;
-            overflow-y: auto; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-            box-shadow: 0 -8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9); border-top: 1px solid rgba(255,255,255,0.8);
-            -webkit-overflow-scrolling: touch;
+            background: #FFFFFF; width: 100%; max-width: 640px; height: 92vh; max-height: 92vh;
+            border-radius: 16px 16px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+            transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.12); padding-bottom: env(safe-area-inset-bottom, 0);
         }
         .detail-overlay.active .detail-sheet { transform: translateY(0); }
-        .detail-header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
-        .detail-header .detail-icon { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background: rgba(255,255,255,0.8); border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 12px rgba(0,0,0,0.05); flex-shrink: 0; }
-        .detail-header .detail-title { flex: 1; min-width: 0; padding-top: 4px; }
-        .detail-header .detail-title h2 { font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; line-height: 1.2; }
-        .detail-header .detail-title .detail-id { font-size: 13px; color: var(--text-sub); font-family: ui-monospace, monospace; word-break: break-all; }
-        .detail-close { background: rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.4); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-sub); flex-shrink: 0; transition: background 0.2s, color 0.2s; }
-        .detail-close:hover { background: rgba(0,0,0,0.1); color: var(--text-main); }
-        .detail-close svg { width: 16px; height: 16px; }
 
-        .detail-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        .detail-meta-item { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); border-radius: 14px; padding: 12px 16px; }
-        .detail-meta-item .label { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-        .detail-meta-item .value { font-size: 14px; color: var(--text-main); font-weight: 500; word-break: break-all; }
-
-        .detail-section { margin-bottom: 16px; }
-        .detail-section .section-label { font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 8px; }
-        .detail-section .section-content { font-size: 14px; color: var(--text-main); line-height: 1.6; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); border-radius: 14px; padding: 16px; white-space: pre-wrap; word-break: break-word; }
-
-        .detail-download-btn {
-            position: relative; overflow: hidden; display: block; width: 100%; padding: 16px; background: rgba(0, 122, 255, 0.9); color: white; border: 1px solid rgba(255,255,255,0.3);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--radius-btn); font-size: 16px; font-weight: 600;
-            text-align: center; cursor: pointer; text-decoration: none; margin-top: 12px;
-            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.2), inset 0 1px 0 rgba(255,255,255,0.4); transition: background 0.2s, transform 0.2s;
+        /* 顶部导航条 */
+        .sheet-nav {
+            position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 8px 10px; background: rgba(255,255,255,0.92);
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.08);
         }
-        .detail-download-btn:active { background: rgba(0, 98, 204, 0.9); transform: scale(0.97); }
+        .sheet-nav .nav-back { display: flex; align-items: center; gap: 2px; color: var(--blue); font-size: 17px; cursor: pointer; background: none; border: 0; padding: 4px 6px; font-family: inherit; }
+        .sheet-nav .nav-back svg { width: 20px; height: 20px; stroke-width: 2.4; }
+        .sheet-nav .nav-title { font-size: 17px; font-weight: 600; color: var(--text-main); }
+        .sheet-nav .nav-more { color: var(--blue); font-size: 17px; padding: 4px 8px; background: none; border: 0; cursor: pointer; letter-spacing: 1px; }
+
+        .sheet-body { padding: 18px 20px 40px; }
+
+        /* 头部：图标 + 名称 + 获取 */
+        .pkg-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+        .pkg-hero .hero-icon { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; background: #EDEDF0; border: 0.5px solid rgba(0,0,0,0.06); flex: 0 0 auto; }
+        .pkg-hero .hero-text { flex: 1; min-width: 0; }
+        .pkg-hero .hero-name { font-size: 20px; font-weight: 700; color: var(--text-main); line-height: 1.25; letter-spacing: -0.3px; }
+        .pkg-hero .hero-author { font-size: 13px; color: var(--text-sub); margin-top: 3px; }
+        .btn-get {
+            flex: 0 0 auto; min-width: 66px; text-align: center; text-decoration: none;
+            background: var(--blue); color: #fff; font-size: 15px; font-weight: 600;
+            padding: 7px 18px; border-radius: 999px; border: 0; cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        .btn-get:active { opacity: 0.75; }
+        .btn-get.disabled { background: rgba(120,120,128,0.16); color: var(--text-sub); pointer-events: none; }
+
+        /* 分区 */
+        .sileo-section { margin-top: 26px; }
+        .sileo-section:first-of-type { margin-top: 4px; }
+        .sileo-section h3 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.3px; }
+        .sileo-desc { font-size: 15px; line-height: 1.55; color: var(--text-main); white-space: pre-wrap; word-break: break-word; }
+        .sileo-desc.clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+        .desc-toggle { font-size: 15px; color: var(--blue); margin-top: 4px; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+
+        /* 行列表 */
+        .row-list { border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+        .row {
+            display: flex; align-items: center; gap: 10px; padding: 11px 0;
+            border-bottom: 0.5px solid rgba(60,60,67,0.14);
+            font-size: 15px; color: var(--text-main); text-decoration: none;
+        }
+        .row:last-child { border-bottom: 0; }
+        .row:active { opacity: 0.6; }
+        .row .row-main { flex: 1; min-width: 0; }
+        .row .row-title { font-size: 15px; color: var(--text-main); }
+        .row .row-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; font-family: ui-monospace, monospace; }
+        .row .row-value { font-size: 14px; color: var(--text-sub); text-align: right; word-break: break-all; max-width: 58%; }
+        .row .chev { width: 8px; height: 13px; flex: 0 0 auto; color: rgba(60,60,67,0.3); }
+        .row.plain { cursor: default; }
+        .row.plain:active { opacity: 1; }
+        .badge-new { font-size: 11px; font-weight: 600; color: #0062CC; background: rgba(0,122,255,0.12); padding: 1px 7px; border-radius: 999px; }
+
+        .sheet-foot { text-align: center; font-size: 12px; color: var(--text-sub); padding: 26px 0 10px; font-family: ui-monospace, monospace; }
 
         .footer { text-align: center; padding: 32px 0 0; font-size: 12px; color: var(--text-sub); }
 
@@ -421,6 +452,17 @@
         const progressSpeed = document.getElementById('progressSpeed');
         const detailOverlay = document.getElementById('detailOverlay');
         const detailSheet = document.getElementById('detailSheet');
+
+        // 没有可用图标时，用包名首字生成一个渐变方块，比灰色方块好看也不占带宽
+        function letterIcon(name) {
+            const ch = String(name || '?').trim().charAt(0).toUpperCase();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA0A6"/><stop offset="1" stop-color="#5F6368"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#g)"/><text x="64" y="84" font-family="-apple-system,Helvetica,Arial" font-size="56" font-weight="600" fill="#ffffff" text-anchor="middle">${ch}</text></svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function iconFor(pkg, name) {
+            return escapeAttr(pkg.iconUrl || letterIcon(name || pkg.name));
+        }
 
         const PLACEHOLDER_ICON = `data:image/svg+xml,${encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#D1D1D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -743,11 +785,10 @@
             // 只接受 http(s) 图标；包里的 file:///var/jb/... 是越狱设备本地路径，网页取不到，直接走占位
             let iconUrl = (raw.Icon || '').trim();
             if (!/^https?:\/\//i.test(iconUrl)) iconUrl = '';
-            const iconFallback = REPO_BASE + id + '.png';
 
             const arch = (raw.Architecture || '').trim();
             const size = parseInt(raw.Size, 10) || 0;
-            return { id, name, version, author, description, section, arch, size, downloadUrl, homepage, iconUrl: iconUrl || iconFallback, raw };
+            return { id, name, version, author, description, section, arch, size, downloadUrl, homepage, iconUrl: iconUrl, raw };
         }
 
         // 版本比较："1.2.0-36" > "1.0.0-153"
@@ -829,7 +870,7 @@
                 const verCount = g.variants.filter(v => catOf(v.arch) === currentCat).length;
                 return `
                 <div class="package-card" onclick="openDetail('${escapeAttr(g.id)}')">
-                    <img class="pkg-icon" src="${escapeAttr(latest.iconUrl)}" alt="" loading="lazy" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">
+                    <img class="pkg-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" loading="lazy" onerror="this.src='${letterIcon(latest.name || g.name)}'; this.onerror=null;">
                     <div class="pkg-info">
                         <div class="pkg-name">${escapeHtml(latest.name || g.name)}</div>
                         <div class="pkg-id">${escapeHtml(g.id)}</div>
@@ -877,42 +918,94 @@
                 .filter(v => catOf(v.arch) === cat.id)
                 .sort((a, b) => cmpVersion(b.version, a.version));
 
-            const iconHtml = `<img class="detail-icon" src="${escapeAttr(latest.iconUrl)}" alt="" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">`;
+            // 描述折叠
+            const desc = g.description || '暂无描述';
+            const longDesc = desc.length > 140;
+            const descHtml = `
+                <div class="sileo-desc ${longDesc ? 'clamped' : ''}" id="pkgDesc">${escapeHtml(desc)}</div>
+                ${longDesc ? `<button class="desc-toggle" onclick="toggleDesc(this)">展开</button>` : ''}`;
 
-            const rows = versions.map((v, i) => `
-                <a class="ver-row" href="${escapeAttr(v.downloadUrl || '#')}" ${v.downloadUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;" style="opacity:0.5;"'}>
-                    <span class="ver-num">v${escapeHtml(v.version)}${i === 0 ? '<span class="ver-badge">最新</span>' : ''}</span>
-                    <span class="ver-sub">${escapeHtml(fmtSize(v.size))}</span>
-                    <span class="ver-dl">下载</span>
+            // 版本历史
+            const verRows = versions.map((v, i) => `
+                <a class="row" href="${escapeAttr(v.downloadUrl || '#')}" ${v.downloadUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;" style="opacity:0.5;"'}>
+                    <div class="row-main">
+                        <div class="row-title">${escapeHtml(v.version)}${i === 0 ? ' <span class="badge-new">最新</span>' : ''}</div>
+                        <div class="row-sub">${escapeHtml(cat.arch)}${v.size ? ' · ' + fmtSize(v.size) : ''}</div>
+                    </div>
+                    <span class="row-value" style="color:var(--blue);font-weight:600;">下载</span>
+                    <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
                 </a>`).join('');
 
             detailSheet.innerHTML = `
-                <div class="detail-header">
-                    ${iconHtml}
-                    <div class="detail-title">
-                        <h2>${escapeHtml(latest.name || g.name)}</h2>
-                        <div class="detail-id">${escapeHtml(g.id)}</div>
-                    </div>
-                    <button class="detail-close" onclick="closeDetail()">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <div class="sheet-nav">
+                    <button class="nav-back" onclick="closeDetail()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        软件包
                     </button>
+                    <div class="nav-title"></div>
+                    <div class="nav-more">···</div>
                 </div>
-                <div class="detail-meta-grid">
-                    <div class="detail-meta-item"><div class="label">最新版本</div><div class="value">${escapeHtml(latest.version)}</div></div>
-                    <div class="detail-meta-item"><div class="label">分类</div><div class="value">${escapeHtml(g.section)}</div></div>
-                    <div class="detail-meta-item"><div class="label">架构</div><div class="value">${escapeHtml(cat.label)} · ${escapeHtml(latest.arch)}</div></div>
-                    <div class="detail-meta-item"><div class="label">作者</div><div class="value">${escapeHtml(g.author)}</div></div>
+                <div class="sheet-body">
+                    <div class="pkg-hero">
+                        <img class="hero-icon" src="${iconFor(latest, latest.name || g.name)}" alt="" onerror="this.src='${letterIcon(latest.name || g.name)}'; this.onerror=null;">
+                        <div class="hero-text">
+                            <div class="hero-name">${escapeHtml(latest.name || g.name)}</div>
+                            <div class="hero-author">${escapeHtml(g.author)} · ${escapeHtml(cat.label)}</div>
+                        </div>
+                        ${latest.downloadUrl
+                            ? `<a class="btn-get" href="${escapeAttr(latest.downloadUrl)}" target="_blank" rel="noopener">获取</a>`
+                            : `<span class="btn-get disabled">获取</span>`}
+                    </div>
+
+                    <div class="sileo-section">
+                        <h3>详情</h3>
+                        ${descHtml}
+                    </div>
+
+                    <div class="sileo-section">
+                        <h3>软件源</h3>
+                        <div class="row-list">
+                            <div class="row plain">
+                                <div class="row-main">
+                                    <div class="row-title">LGYZ's Repo</div>
+                                    <div class="row-sub">lgyz6767.github.io/repo</div>
+                                </div>
+                                <span class="row-value">${escapeHtml(cat.label)}</span>
+                                <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sileo-section">
+                        <h3>版本历史</h3>
+                        <div class="row-list">${verRows || '<div class="sileo-desc">该架构下没有版本</div>'}</div>
+                    </div>
+
+                    <div class="sileo-section">
+                        <h3>信息</h3>
+                        <div class="row-list">
+                            <div class="row plain"><div class="row-main"><div class="row-title">标识符</div></div><span class="row-value" style="font-family:ui-monospace,monospace;font-size:12.5px;">${escapeHtml(g.id)}</span></div>
+                            <div class="row plain"><div class="row-main"><div class="row-title">版本</div></div><span class="row-value">${escapeHtml(latest.version)}</span></div>
+                            <div class="row plain"><div class="row-main"><div class="row-title">架构</div></div><span class="row-value">${escapeHtml(latest.arch)}</span></div>
+                            <div class="row plain"><div class="row-main"><div class="row-title">大小</div></div><span class="row-value">${escapeHtml(fmtSize(latest.size) || '未知')}</span></div>
+                            <div class="row plain"><div class="row-main"><div class="row-title">分类</div></div><span class="row-value">${escapeHtml(g.section)}</span></div>
+                            ${g.homepage ? `<a class="row" href="${escapeAttr(g.homepage)}" target="_blank" rel="noopener"><div class="row-main"><div class="row-title">主页</div></div><span class="row-value" style="color:var(--blue);">${escapeHtml(g.homepage.replace(/^https?:\/\//, ''))}</span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg></a>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="sheet-foot">${escapeHtml(g.id)}</div>
                 </div>
-                ${g.description ? `<div class="detail-section"><div class="section-label">描述</div><div class="section-content">${escapeHtml(g.description)}</div></div>` : ''}
-                <div class="detail-section">
-                    <div class="section-label">版本历史 · ${escapeHtml(cat.label)}（${versions.length} 个）</div>
-                    <div class="ver-list">${rows || '<div class="section-content">该分类下没有版本</div>'}</div>
-                </div>
-                ${g.homepage ? `<div class="detail-section"><div class="section-label">主页</div><div class="section-content"><a href="${escapeAttr(g.homepage)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;word-break:break-all;">${escapeHtml(g.homepage)}</a></div></div>` : ''}
             `;
 
             detailOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
+            detailSheet.scrollTop = 0;
+        }
+
+        function toggleDesc(btn) {
+            const d = document.getElementById('pkgDesc');
+            d.classList.toggle('clamped');
+            btn.textContent = d.classList.contains('clamped') ? '展开' : '收起';
         }
 
         function closeDetail() {
