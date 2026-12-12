@@ -328,7 +328,14 @@
     <script>
         const REPO_BASE = 'https://lgyz6767.github.io/repo/';
         const RAW_BASE = 'https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/';
-        const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+        // 直连优先；只有直连被 CORS 拦下时才兜底（这些公共代理经常挂，别当主力）
+        const CORS_PROXIES = [
+            'https://api.allorigins.win/raw?url=',
+            'https://corsproxy.io/?url=',
+            'https://api.codetabs.com/v1/proxy?quest='
+        ];
+        const PKG_CACHE_KEY = 'lgyz_pkg_cache_v1';
+        const PKG_CACHE_TTL = 10 * 60 * 1000;
 
         // ==========================================
         // 1. 镜像节点配置池
@@ -484,127 +491,101 @@
         // ==========================================
         // 4. 核心加载器 (支持打断、精准错误、自动轮询)
         // ==========================================
+        // 带超时的文本请求：先直连，失败再走 CORS 代理兜底
+        async function fetchPackagesText(url, signal, timeoutMs) {
+            const once = async (u) => {
+                const ctl = new AbortController();
+                const timer = setTimeout(() => ctl.abort(), timeoutMs);
+                const relay = () => ctl.abort();
+                signal.addEventListener('abort', relay, { once: true });
+                try {
+                    const res = await fetch(u, { signal: ctl.signal, cache: 'no-cache', credentials: 'omit' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return await res.text();
+                } finally {
+                    clearTimeout(timer);
+                    signal.removeEventListener('abort', relay);
+                }
+            };
+            try {
+                return await once(url);
+            } catch (e) {
+                if (signal.aborted) throw e;
+            }
+            let lastErr = null;
+            for (const p of CORS_PROXIES) {
+                if (signal.aborted) throw new DOMException('aborted', 'AbortError');
+                try { return await once(p + encodeURIComponent(url)); }
+                catch (e) { lastErr = e; }
+            }
+            throw lastErr || new Error('fetch failed');
+        }
+
+        let cacheUsing = false;
+
+        function saveCache(text) {
+            try { localStorage.setItem(PKG_CACHE_KEY, JSON.stringify({ ts: Date.now(), text: text })); } catch (e) {}
+        }
+
+        function loadCache() {
+            try {
+                const o = JSON.parse(localStorage.getItem(PKG_CACHE_KEY) || 'null');
+                if (o && o.text && Date.now() - o.ts < PKG_CACHE_TTL) return o.text;
+            } catch (e) {}
+            return null;
+        }
+
+        function paintFromText(text) {
+            allPackages = parsePackages(text);
+            filteredPackages = [...allPackages];
+            renderList(filteredPackages);
+            countEl.textContent = `共 ${allPackages.length} 个插件`;
+        }
+
         async function loadPackages(forceNetwork = false, startIndex = null, autoFallback = false) {
-            if (isFetching) return; // 防止并发
+            if (isFetching) return;
             isFetching = true;
 
-            // 初始化请求控制器
             if (currentController) currentController.abort();
             currentController = new AbortController();
             const signal = currentController.signal;
 
-            let currentTestIdx = startIndex !== null ? startIndex : currentMirrorIndex;
+            let idx = startIndex !== null ? startIndex : currentMirrorIndex;
             const maxAttempts = autoFallback ? MIRRORS.length : 1;
             let success = false;
             let lastError = null;
 
             updateBadgeUI();
             progressContainer.style.display = 'block';
-            progressBar.style.width = '0%';
+            progressBar.style.width = '30%';
+            progressSpeed.textContent = '';
             countEl.textContent = '加载中...';
             detailOverlay.classList.remove('active');
 
             for (let attempt = 0; attempt < maxAttempts; attempt++) {
-                if (signal.aborted) break; // 如果中途被用户点击打断，直接退出循环
-
-                const m = MIRRORS[currentTestIdx];
-                const targetUrl = m.prefix + 'Packages';
-                const proxyUrl = CORS_PROXY + encodeURIComponent(targetUrl);
-
-                progressStatus.textContent = `尝试 [${m.name}]...`;
-                progressSpeed.textContent = '';
-
-                // 每个节点独立的 10 秒超时
-                const timeoutId = setTimeout(() => {
-                    if (currentController) currentController.abort();
-                }, 10000);
+                if (signal.aborted) break;
+                const m = MIRRORS[idx];
+                progressStatus.textContent = `获取索引 [${m.name}]...`;
 
                 try {
-                    const response = await fetch(proxyUrl, { signal });
-                    clearTimeout(timeoutId);
-
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-                    const contentLength = response.headers.get('content-length');
-                    const total = parseInt(contentLength, 10) || 0;
-                    
-                    const reader = response.body.getReader();
-                    const decoder = new TextDecoder('utf-8');
-                    let receivedLength = 0;
-                    let chunks = [];
-                    let lastTime = performance.now();
-                    let lastBytes = 0;
-
-                    progressStatus.textContent = `下载中... [${m.name}]`;
-
-                    while (true) {
-                        const { done, value } = await reader.read();
-                        if (done) break;
-
-                        chunks.push(value);
-                        receivedLength += value.length;
-
-                        const now = performance.now();
-                        const timeDiff = (now - lastTime) / 1000;
-                        if (timeDiff > 0.4) {
-                            const speed = (receivedLength - lastBytes) / timeDiff;
-                            lastTime = now;
-                            lastBytes = receivedLength;
-                            
-                            const speedText = speed > 1024 * 1024 ? (speed / 1024 / 1024).toFixed(2) + ' MB/s' : (speed / 1024).toFixed(1) + ' KB/s';
-                            progressSpeed.textContent = speedText;
-
-                            if (total > 0) {
-                                const percent = Math.min(100, (receivedLength / total) * 100);
-                                progressBar.style.width = percent.toFixed(1) + '%';
-                                progressStatus.textContent = `[${m.name}] ${percent.toFixed(1)}%`;
-                            } else {
-                                progressStatus.textContent = `[${m.name}] ${(receivedLength / 1024).toFixed(1)} KB`;
-                                progressBar.style.width = '50%';
-                            }
-                        }
-                    }
-
+                    // 索引只有 20 多 KB，直接一次性取，不再假装流式下载
+                    const text = await fetchPackagesText(m.prefix + 'Packages', signal, 6000);
                     progressStatus.textContent = '解析数据...';
                     progressBar.style.width = '100%';
 
-                    const allChunks = new Uint8Array(receivedLength);
-                    let position = 0;
-                    for (let chunk of chunks) {
-                        allChunks.set(chunk, position);
-                        position += chunk.length;
-                    }
-                    const text = decoder.decode(allChunks);
-
-                    // ====== 成功 ======
-                    allPackages = parsePackages(text);
-                    filteredPackages = [...allPackages];
-                    renderList(filteredPackages);
-                    countEl.textContent = `共 ${allPackages.length} 个插件`;
-                    
-                    // 更新当前节点状态
-                    currentMirrorIndex = currentTestIdx;
-                    useMirrorMode = (currentTestIdx !== MIRRORS.length - 1);
+                    paintFromText(text);
+                    currentMirrorIndex = idx;
+                    useMirrorMode = (idx !== MIRRORS.length - 1);
+                    saveCache(text);
                     updateBadgeUI();
-                    
-                    setTimeout(() => { progressContainer.style.display = 'none'; }, 500);
+
+                    setTimeout(() => { progressContainer.style.display = 'none'; }, 350);
                     success = true;
-                    break; // 跳出循环
-
+                    break;
                 } catch (err) {
-                    clearTimeout(timeoutId);
-                    
-                    // 如果是被用户手动打断的，直接跳出，不提示错误
-                    if (signal.aborted && err.name === 'AbortError') {
-                        return; 
-                    }
-
+                    if (signal.aborted) { isFetching = false; return; }
                     lastError = err;
-                    
-                    // 如果允许自动轮询，切到下一个节点
-                    if (autoFallback && attempt < MIRRORS.length - 1) {
-                        currentTestIdx = (currentTestIdx + 1) % MIRRORS.length;
-                    }
+                    if (autoFallback && attempt < MIRRORS.length - 1) idx = (idx + 1) % MIRRORS.length;
                 }
             }
 
@@ -612,7 +593,14 @@
 
             if (!success && !signal.aborted) {
                 progressContainer.style.display = 'none';
-                renderErrorUI(lastError);
+                if (allPackages.length) {
+                    // 有缓存就先看旧数据，别把整页变成报错
+                    badgeEl.textContent = '离线缓存';
+                    badgeEl.className = 'status-badge local';
+                    countEl.textContent = `共 ${allPackages.length} 个插件（网络异常）`;
+                } else {
+                    renderErrorUI(lastError);
+                }
             }
         }
 
@@ -706,8 +694,9 @@
                 downloadUrl = REPO_BASE + downloadUrl.replace(/^\.\//, '');
             }
 
-            let iconUrl = raw.Icon || '';
-            if (iconUrl && !iconUrl.startsWith('http')) iconUrl = REPO_BASE + iconUrl;
+            // 只接受 http(s) 图标；包里的 file:///var/jb/... 是越狱设备本地路径，网页取不到，直接走占位
+            let iconUrl = (raw.Icon || '').trim();
+            if (!/^https?:\/\//i.test(iconUrl)) iconUrl = '';
             const iconFallback = REPO_BASE + id + '.png';
 
             return { id, name, version, author, description, section, downloadUrl, homepage, iconUrl: iconUrl || iconFallback, raw };
@@ -830,6 +819,11 @@
         }
 
         // 启动：优先使用当前选择的线路
+        // 启动：先用本地缓存秒开，再后台拉最新索引
+        const _cached = loadCache();
+        if (_cached) {
+            try { paintFromText(_cached); } catch (e) {}
+        }
         loadPackages(false, currentMirrorIndex, false);
     </script>
 </body>
