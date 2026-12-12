@@ -237,7 +237,7 @@
         }
         .sheet-nav.scrolled .nav-circle { background: #FFFFFF; color: var(--text-main); box-shadow: 0 0 0 0.5px rgba(60,60,67,0.22); }
         .nav-circle svg { width: 20px; height: 20px; stroke-width: 2.6; }
-        .nav-circle.more { font-size: 18px; letter-spacing: 1px; font-weight: 700; padding-bottom: 6px; }
+        .nav-circle.more svg { width: 22px; height: 22px; }
 
         /* 头图 + 包信息 */
         .hero-banner {
@@ -302,6 +302,47 @@
         .desc-toggle { font-size: 16px; color: #1B9E93; background: none; border: 0; padding: 0 0 8px; cursor: pointer; font-family: inherit; }
         .tr-note { font-size: 12px; color: var(--text-sub); padding: 0 0 10px; }
         .tr-note.err { color: #D9483B; }
+
+        /* 底部选择弹窗 */
+        .modal-mask {
+            position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end;
+            background: rgba(0,0,0,0.32); opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+        }
+        .modal-mask.show { opacity: 1; pointer-events: auto; }
+        .modal-card {
+            width: 100%; max-width: 640px; margin: 0 auto; background: #FFFFFF;
+            border-radius: 16px 16px 0 0; padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 14px);
+            transform: translateY(100%); transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-mask.show .modal-card { transform: translateY(0); }
+        .modal-title { font-size: 20px; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
+        .modal-sub { font-size: 13.5px; color: var(--text-sub); line-height: 1.45; margin-top: 6px; }
+        .seg { display: flex; gap: 4px; background: rgba(120,120,128,0.12); border-radius: 10px; padding: 3px; margin: 14px 0 4px; }
+        .seg button {
+            flex: 1; border: 0; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 600;
+            color: var(--text-sub); padding: 8px 4px; border-radius: 8px; cursor: pointer;
+        }
+        .seg button.on { background: #FFFFFF; color: var(--text-main); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+        .pm-row {
+            display: flex; align-items: center; gap: 12px; padding: 13px 0; text-decoration: none;
+            color: var(--text-main); border-bottom: 0.5px solid rgba(60,60,67,0.14);
+        }
+        .pm-row:active { opacity: 0.6; }
+        .pm-row .pm-ic { width: 30px; height: 30px; border-radius: 7px; object-fit: contain; background: #F2F2F7; flex: 0 0 auto; }
+        .pm-row .pm-name { flex: 1; font-size: 17px; }
+        .pm-row .chev { width: 9px; height: 15px; flex: 0 0 auto; color: #C4C4C6; }
+        .modal-cancel {
+            width: 100%; margin-top: 14px; height: 48px; border: 0; border-radius: 12px; cursor: pointer;
+            background: rgba(120,120,128,0.12); color: var(--text-main); font-family: inherit; font-size: 17px; font-weight: 600;
+        }
+        .modal-cancel:active { opacity: 0.8; }
+        .toast {
+            position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 10px); z-index: 1300;
+            background: rgba(0,0,0,0.84); color: #FFFFFF; font-size: 13.5px; line-height: 1.4; padding: 10px 16px;
+            border-radius: 10px; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 84%; text-align: center; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
         /* 分区 */
         .sec { border-top: 0.5px solid rgba(60,60,67,0.18); padding: 14px 0 4px; }
@@ -1003,8 +1044,8 @@
                     </button>
                     <img class="nav-icon" src="${iconSrc}" alt="" onerror="this.src='${letterSrc}'; this.onerror=null;">
                     <div class="nav-right">
-                        ${dl ? `<a class="btn-get nav-get" href="${escapeAttr(dl)}" target="_blank" rel="noopener">下载 deb</a>` : ''}
-                        <button class="nav-circle more" onclick="closeDetail()" aria-label="关闭">···</button>
+                        ${dl ? `<button class="btn-get nav-get" onclick="askDownload('${g.id}','${escapeAttr(dl)}')">下载 deb</button>` : ''}
+                        <button class="nav-circle more" onclick="closeDetail()" aria-label="关闭"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="19" cy="12" r="1.9"></circle></svg></button>
                     </div>
                 </div>
 
@@ -1021,7 +1062,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"></circle><path d="M3 12h18"></path><path d="M12 2.8c2.6 2.5 4 5.8 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.8-4-9.2s1.4-6.7 4-9.2z"></path></svg>
                         </button>
                         ${latest.downloadUrl
-                            ? `<a class="btn-get" href="${escapeAttr(latest.downloadUrl)}" target="_blank" rel="noopener">下载 deb</a>`
+                            ? `<button class="btn-get" onclick="askDownload('${g.id}','${escapeAttr(latest.downloadUrl)}')">下载 deb</button>`
                             : `<span class="btn-get disabled">下载 deb</span>`}
                     </div>
                 </div>
@@ -1038,7 +1079,7 @@
 
                     <div class="sec">
                         <h3>软件源</h3>
-                        <div class="row plain">
+                        <div class="row" onclick="openSourceSheet()">
                             <img class="src-icon" src="${REPO_BASE}CydiaIcon.png" alt="" onerror="this.style.display='none';">
                             <div class="row-main"><div class="src-name">lgyz 源</div></div>
                             <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
@@ -1170,6 +1211,91 @@
             } finally {
                 btn.classList.remove('loading');
             }
+        }
+
+        // ===== 底部选择弹窗 =====
+        const PM_LIST = [
+            { id: 'sileo', name: 'Sileo', icon: 'https://lgyz6767.github.io/sileo.png', url: u => 'sileo://source/' + u },
+            { id: 'zebra', name: 'Zebra', icon: 'https://lgyz6767.github.io/zebra.png', url: u => 'zbra://sources/add/' + u },
+            { id: 'saily', name: 'Saily', icon: 'https://lgyz6767.github.io/saily.png', url: u => 'apt-repo://' + u }
+        ];
+        let modalEl = null;
+        let srcSheetMode = 'mirror';
+
+        function ensureModal() {
+            if (modalEl && document.body.contains(modalEl)) return modalEl;
+            modalEl = document.createElement('div');
+            modalEl.className = 'modal-mask';
+            modalEl.innerHTML = '<div class="modal-card" id="modalCard"></div>';
+            modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+            document.body.appendChild(modalEl);
+            return modalEl;
+        }
+        function showModal(html) {
+            const m = ensureModal();
+            document.getElementById('modalCard').innerHTML = html;
+            requestAnimationFrame(() => m.classList.add('show'));
+        }
+        function closeModal() { if (modalEl) modalEl.classList.remove('show'); }
+
+        function toast(msg, ms) {
+            let t = document.getElementById('toastEl');
+            if (!t) { t = document.createElement('div'); t.id = 'toastEl'; t.className = 'toast'; document.body.appendChild(t); }
+            t.textContent = msg;
+            requestAnimationFrame(() => t.classList.add('show'));
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), ms || 2800);
+        }
+
+        function openSourceSheet() { renderSourceSheet(); }
+        function setSourceSheetMode(m) { srcSheetMode = m; renderSourceSheet(); }
+
+        function renderSourceSheet() {
+            const base = SOURCES[srcSheetMode];
+            const rows = PM_LIST.map(p => `
+                <a class="pm-row" href="${p.url(base)}">
+                    <img class="pm-ic" src="${p.icon}" alt="">
+                    <span class="pm-name">添加到 ${p.name}</span>
+                    <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
+                </a>`).join('');
+            const html = `
+                <div class="modal-title">添加软件源</div>
+                <div class="modal-sub">选一个包管理器。镜像源经 gh-proxy 中转，国内下载更快、不易中断；原版直连 GitHub Pages。</div>
+                <div class="seg">
+                    <button class="${srcSheetMode === 'mirror' ? 'on' : ''}" onclick="setSourceSheetMode('mirror')">镜像源 /repo/cn/</button>
+                    <button class="${srcSheetMode === 'plain' ? 'on' : ''}" onclick="setSourceSheetMode('plain')">原版 /repo/</button>
+                </div>
+                ${rows}
+                <div class="modal-sub" style="margin-top:10px;">当前地址：<span style="color:var(--text-main);word-break:break-all;">${base}</span></div>
+                <button class="modal-cancel" onclick="closeModal()">取消</button>`;
+            const card = document.getElementById('modalCard');
+            if (card && modalEl && modalEl.classList.contains('show')) card.innerHTML = html;
+            else showModal(html);
+        }
+
+        function askDownload(pkgId, debUrl) {
+            const html = `
+                <div class="modal-title">在 Sileo 中查看？</div>
+                <div class="modal-sub">可以跳到 Sileo 里这个软件包的页面（需要先添加本源），也可以直接下载 deb 文件。</div>
+                <a class="pm-row" href="sileo://package/${pkgId}" onclick="sileoFallback()">
+                    <img class="pm-ic" src="https://lgyz6767.github.io/sileo.png" alt="">
+                    <span class="pm-name">在 Sileo 中查看</span>
+                    <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
+                </a>
+                <a class="pm-row" href="${debUrl}" target="_blank" rel="noopener">
+                    <span class="pm-name">直接下载 deb</span>
+                    <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
+                </a>
+                <div class="modal-sub" style="margin-top:10px;font-family:ui-monospace,monospace;word-break:break-all;">${pkgId}</div>
+                <button class="modal-cancel" onclick="closeModal()">取消</button>`;
+            showModal(html);
+        }
+
+        function sileoFallback() {
+            closeModal();
+            setTimeout(() => {
+                if (!document.hidden) toast('没有跳到 Sileo？先添加本源，或确认已安装 Sileo');
+            }, 1500);
         }
 
         function hashStr(s) {
