@@ -637,10 +637,10 @@ Architecture: iphoneos-arm64
 Maintainer: lgyz
 Depends: firmware (>= 15.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64.deb
-Size: 3618350
-MD5sum: f1bc5928a09b3915b8e6c3276c73302c
-SHA1: da3bcfc62d8911c992b5630f422c4e13c9696205
-SHA256: d0a6d5fed42dc14493f44ec3d1e236be9dae65499b55492b65b2565ec2375e47
+Size: 3618342
+MD5sum: 8541f07323fe1f9101e2d99ededf6509
+SHA1: 72a921a5c746fa17a6b9ac6b7fd9218aff7a46f8
+SHA256: a3f2d88d4e353017bcce98a4a3f8f6611c1d85e8f22781f12648243e5bd633aa
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
@@ -653,10 +653,10 @@ Architecture: iphoneos-arm64e
 Maintainer: lgyz
 Depends: firmware (>= 15.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64e.deb
-Size: 3667294
-MD5sum: c1693928f8bab5d1abca65ffbe220a56
-SHA1: f21a832c99c1a53d6322514942d1a7b2ede03a71
-SHA256: a4972f168c1f3172641df7783fab767863b11b7c80700bcb00b5386775341c46
+Size: 3667306
+MD5sum: 1e51cd3b8840b8574d8c0d00588ec8f7
+SHA1: d40bf4fc6f8df69febb159c7097f13ff70d8b033
+SHA256: 47c85b38de2523fb000e25b6604079ec12e29ee6c3f6c76bd6e1cd228f319ddd
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
@@ -669,10 +669,10 @@ Architecture: iphoneos-arm
 Maintainer: lgyz
 Depends: firmware (>= 12.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm.deb
-Size: 3599148
-MD5sum: f72636583dcfdb16564f2ced1208f5d4
-SHA1: a051c90dc7b10511b4b419252a24643e4678999b
-SHA256: 15e4d327a8638e9612adee587ee72c404057e5a06612cfb5c817205e6cfc4b94
+Size: 3599164
+MD5sum: c5aec797ec1e581f51860f2930d26790
+SHA1: efba4bb55b79e01c3dd09691305bb88053df9a0e
+SHA256: 7e61fc4a3a6868f1f8abf5aca2d500a15426a08c820885f9364bf899156789f2
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
