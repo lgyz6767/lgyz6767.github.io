@@ -499,6 +499,23 @@
         const PKG_CACHE_KEY = 'lgyz_pkg_cache_v1';
         const PKG_CACHE_TTL = 10 * 60 * 1000;
 
+        // deb 直链统一走 GitHub 镜像（gh-proxy）：国内下载更快、不易中断
+        const DEB_MIRROR = 'https://gh-proxy.com/';
+        function mirrorDebUrl(url) {
+            if (!url) return '';
+            // 已经是镜像化地址（cn 索引里带着 gh-proxy 前缀）就不再套一层
+            if (/^https:\/\/gh-proxy\.com\//i.test(url)) return url;
+            let u = url;
+            // GitHub Pages 地址 gh-proxy 不支持，先换成等价的 raw 地址
+            // https://<user>.github.io/<path>  →  https://raw.githubusercontent.com/<user>/<user>.github.io/main/<path>
+            const pg = u.match(/^https:\/\/([a-z0-9-]+)\.github\.io\/(.*)$/i);
+            if (pg) u = 'https://raw.githubusercontent.com/' + pg[1] + '/' + pg[1] + '.github.io/main/' + pg[2];
+            if (/^https:\/\/(raw\.githubusercontent\.com|github\.com|objects\.githubusercontent\.com)\//i.test(u)) {
+                return DEB_MIRROR + u;
+            }
+            return url;
+        }
+
         // ==========================================
         // 1. 镜像节点配置池
         // ==========================================
@@ -884,6 +901,7 @@
             if (downloadUrl && !downloadUrl.startsWith('http')) {
                 downloadUrl = REPO_BASE + downloadUrl.replace(/^\.\//, '');
             }
+            downloadUrl = mirrorDebUrl(downloadUrl);
 
             // 只接受 http(s) 图标；包里的 file:///var/jb/... 是越狱设备本地路径，网页取不到，直接走占位
             let iconUrl = (raw.Icon || '').trim();
@@ -1287,6 +1305,7 @@
                     <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1.5,1.5 6.5,6.5 1.5,11.5"></polyline></svg>
                 </a>
                 <div class="modal-sub" style="margin-top:10px;font-family:ui-monospace,monospace;word-break:break-all;">${pkgId}</div>
+                <div class="modal-sub">deb 下载走 <span style="color:var(--text-main);">gh-proxy.com</span> 镜像加速</div>
                 <button class="modal-cancel" onclick="closeModal()">取消</button>`;
             showModal(html);
         }
