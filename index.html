@@ -240,6 +240,40 @@
 
         @media (max-width: 380px) { .detail-meta-grid { grid-template-columns: 1fr; } }
         @media (min-width: 600px) { body { max-width: 640px; margin: 0 auto; padding: 40px 24px 60px; } }
+    
+        /* ========== 架构分类 ========== */
+        .arch-tabs {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+            background: rgba(120, 120, 128, 0.10); border-radius: 12px; padding: 4px;
+            margin-bottom: 14px;
+        }
+        .arch-tab {
+            border: 0; background: transparent; font: inherit; cursor: pointer;
+            padding: 9px 6px; border-radius: 9px; color: var(--text-sub);
+            display: flex; flex-direction: column; align-items: center; gap: 1px;
+            transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .arch-tab .arch-label { font-size: 13px; font-weight: 600; letter-spacing: -0.2px; }
+        .arch-tab .arch-sub { font-size: 10.5px; opacity: 0.7; font-family: ui-monospace, monospace; }
+        .arch-tab.active {
+            background: #FFFFFF; color: var(--text-main);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.04);
+        }
+        .arch-tab .arch-count { font-size: 10.5px; opacity: 0.55; margin-left: 2px; }
+    
+        /* ========== 版本列表 ========== */
+        .ver-list { display: flex; flex-direction: column; gap: 6px; }
+        .ver-row {
+            display: flex; align-items: center; gap: 8px; text-decoration: none;
+            background: rgba(120,120,128,0.08); border-radius: 10px; padding: 10px 12px;
+            color: var(--text-main); font-size: 13px;
+        }
+        .ver-row:active { background: rgba(120,120,128,0.16); }
+        .ver-num { font-weight: 600; font-family: ui-monospace, monospace; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+        .ver-badge { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: rgba(0,122,255,0.12); color: #0062CC; font-family: -apple-system, sans-serif; }
+        .ver-sub { flex: 1; font-size: 11.5px; color: var(--text-sub); }
+        .ver-dl { font-size: 12px; color: var(--blue); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -311,6 +345,12 @@
         </div>
     </div>
 
+    <div class="arch-tabs" id="archTabs">
+        <button class="arch-tab active" data-cat="rootless"><span class="arch-label">rootless<span class="arch-count" id="cntRootless"></span></span><span class="arch-sub">arm64</span></button>
+        <button class="arch-tab" data-cat="rootful"><span class="arch-label">rootful<span class="arch-count" id="cntRootful"></span></span><span class="arch-sub">arm</span></button>
+        <button class="arch-tab" data-cat="roothide"><span class="arch-label">roothide<span class="arch-count" id="cntRoothide"></span></span><span class="arch-sub">arm64e</span></button>
+    </div>
+
     <div class="package-list" id="packageList">
         <div class="empty-state">
             <p>正在准备数据...</p>
@@ -358,8 +398,15 @@
         let useMirrorMode = (navigator.language || '').toLowerCase().startsWith('zh');
         let currentMirrorIndex = useMirrorMode ? 0 : (MIRRORS.length - 1);
         
-        let allPackages = [];
-        let filteredPackages = [];
+        let allPackages = [];       // 摊平的所有条目（每个版本/架构一条）
+        let allGroups = [];         // 按包名合并后的分组
+        // 分类：按 deb 的 Architecture 分
+        const ARCH_CATS = [
+            { id: 'rootless', label: 'rootless', sub: 'arm64',  arch: 'iphoneos-arm64'  },
+            { id: 'rootful',  label: 'rootful',  sub: 'arm',    arch: 'iphoneos-arm'    },
+            { id: 'roothide', label: 'roothide', sub: 'arm64e', arch: 'iphoneos-arm64e' }
+        ];
+        let currentCat = 'rootless';
         let isFetching = false;
         let currentController = null; // 用于打断当前请求
 
@@ -537,9 +584,8 @@
 
         function paintFromText(text) {
             allPackages = parsePackages(text);
-            filteredPackages = [...allPackages];
-            renderList(filteredPackages);
-            countEl.textContent = `共 ${allPackages.length} 个插件`;
+            allGroups = buildGroups(allPackages);
+            renderGroups();
         }
 
         async function loadPackages(forceNetwork = false, startIndex = null, autoFallback = false) {
@@ -699,79 +745,170 @@
             if (!/^https?:\/\//i.test(iconUrl)) iconUrl = '';
             const iconFallback = REPO_BASE + id + '.png';
 
-            return { id, name, version, author, description, section, downloadUrl, homepage, iconUrl: iconUrl || iconFallback, raw };
+            const arch = (raw.Architecture || '').trim();
+            const size = parseInt(raw.Size, 10) || 0;
+            return { id, name, version, author, description, section, arch, size, downloadUrl, homepage, iconUrl: iconUrl || iconFallback, raw };
         }
 
-        function renderList(pkgs) {
-            if (pkgs.length === 0) {
-                listEl.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><p>没有找到匹配的插件</p></div>`;
+        // 版本比较："1.2.0-36" > "1.0.0-153"
+        function cmpVersion(a, b) {
+            const pa = String(a).split(/[.\-+~]/), pb = String(b).split(/[.\-+~]/);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+                const x = pa[i] === undefined ? 0 : parseInt(pa[i], 10);
+                const y = pb[i] === undefined ? 0 : parseInt(pb[i], 10);
+                const nx = isNaN(x) ? 0 : x, ny = isNaN(y) ? 0 : y;
+                if (nx !== ny) return nx - ny;
+            }
+            return String(a).localeCompare(String(b));
+        }
+
+        function catOf(arch) {
+            const c = ARCH_CATS.find(c => c.arch === (arch || '').toLowerCase());
+            return c ? c.id : null;
+        }
+
+        // 按 Package 标识符合并，保留每个版本的完整信息
+        function buildGroups(entries) {
+            const map = new Map();
+            entries.forEach(e => {
+                const cat = catOf(e.arch);
+                if (!cat) return;                      // 未知架构不展示
+                const g = map.get(e.id);
+                if (!g) {
+                    map.set(e.id, { id: e.id, name: e.name, author: e.author, section: e.section,
+                                    description: e.description, homepage: e.homepage,
+                                    iconUrl: e.iconUrl, variants: [e] });
+                } else {
+                    g.variants.push(e);
+                    if (!g.homepage && e.homepage) g.homepage = e.homepage;
+                }
+            });
+            const groups = [...map.values()];
+            groups.forEach(g => {
+                g.variants.sort((a, b) => cmpVersion(b.version, a.version));
+                g.cats = {};
+                g.variants.forEach(v => {
+                    const c = catOf(v.arch);
+                    if (!g.cats[c] || cmpVersion(v.version, g.cats[c].version) > 0) g.cats[c] = v;
+                });
+            });
+            return groups;
+        }
+
+        function groupsFor(cat) {
+            return allGroups.filter(g => g.cats[cat]);
+        }
+
+        function fmtSize(bytes) {
+            if (!bytes) return '';
+            return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
+        }
+
+        function renderGroups() {
+            updateTabCounts();
+            const q = searchInput.value.trim().toLowerCase();
+            let groups = groupsFor(currentCat);
+            // 同一包在不同架构下 Name 可能不同（例如 roothide 版叫「mt 管理器（roothide）」），展示与排序都取当前分类的 Name
+            groups.forEach(g => { g.view = g.cats[currentCat]; g.viewName = (g.view && g.view.name) || g.name; });
+            if (q) {
+                groups = groups.filter(g =>
+                    (g.viewName + ' ' + g.name + ' ' + g.id + ' ' + (g.description || '') + ' ' + (g.author || '') + ' ' + (g.section || '')).toLowerCase().includes(q));
+            }
+            groups.sort((a, b) => a.viewName.localeCompare(b.viewName, 'zh-Hans-CN'));
+
+            if (groups.length === 0) {
+                const catLabel = ARCH_CATS.find(c => c.id === currentCat).label;
+                listEl.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><p>${q ? '没有找到匹配的插件' : '这个分类下还没有包'}</p></div>`;
+                countEl.textContent = q ? '找到 0 个结果' : `0 个包 · ${catLabel}`;
                 return;
             }
-            listEl.innerHTML = pkgs.map(pkg => `
-                <div class="package-card" onclick="openDetail('${escapeAttr(pkg.id)}')">
-                    <img class="pkg-icon" src="${escapeAttr(pkg.iconUrl)}" alt="" loading="lazy" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">
+
+            listEl.innerHTML = groups.map(g => {
+                const latest = g.cats[currentCat];
+                const multiCat = Object.keys(g.cats).length > 1;
+                const verCount = g.variants.filter(v => catOf(v.arch) === currentCat).length;
+                return `
+                <div class="package-card" onclick="openDetail('${escapeAttr(g.id)}')">
+                    <img class="pkg-icon" src="${escapeAttr(latest.iconUrl)}" alt="" loading="lazy" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">
                     <div class="pkg-info">
-                        <div class="pkg-name">${escapeHtml(pkg.name)}</div>
-                        <div class="pkg-id">${escapeHtml(pkg.id)}</div>
+                        <div class="pkg-name">${escapeHtml(latest.name || g.name)}</div>
+                        <div class="pkg-id">${escapeHtml(g.id)}</div>
                         <div class="pkg-meta">
-                            <span class="pkg-tag version">v${escapeHtml(pkg.version)}</span>
-                            ${pkg.section ? `<span class="pkg-tag">${escapeHtml(pkg.section)}</span>` : ''}
+                            <span class="pkg-tag version">v${escapeHtml(latest.version)}</span>
+                            ${g.section ? `<span class="pkg-tag">${escapeHtml(g.section)}</span>` : ''}
+                            ${verCount > 1 ? `<span class="pkg-tag">${verCount} 个版本</span>` : ''}
+                            ${multiCat ? `<span class="pkg-tag">多架构</span>` : ''}
                         </div>
-                        ${pkg.description ? `<div class="pkg-desc">${escapeHtml(pkg.description)}</div>` : ''}
+                        ${g.description ? `<div class="pkg-desc">${escapeHtml(g.description)}</div>` : ''}
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
+
+            const catLabel = ARCH_CATS.find(c => c.id === currentCat).label;
+            countEl.textContent = q ? `找到 ${groups.length} 个结果` : `${groups.length} 个包 · ${catLabel}`;
         }
 
-        searchInput.addEventListener('input', () => {
-            const q = searchInput.value.trim().toLowerCase();
-            if (!q) {
-                filteredPackages = [...allPackages];
-            } else {
-                filteredPackages = allPackages.filter(pkg =>
-                    pkg.name.toLowerCase().includes(q) ||
-                    pkg.id.toLowerCase().includes(q) ||
-                    pkg.description.toLowerCase().includes(q) ||
-                    pkg.author.toLowerCase().includes(q) ||
-                    pkg.section.toLowerCase().includes(q)
-                );
-            }
-            renderList(filteredPackages);
-            if (q) countEl.textContent = `找到 ${filteredPackages.length} 个结果`;
+        function updateTabCounts() {
+            document.getElementById('cntRootless').textContent = allGroups.filter(g => g.cats.rootless).length || '';
+            document.getElementById('cntRootful').textContent = allGroups.filter(g => g.cats.rootful).length || '';
+            document.getElementById('cntRoothide').textContent = allGroups.filter(g => g.cats.roothide).length || '';
+        }
+
+        document.querySelectorAll('.arch-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCat = btn.dataset.cat;
+                document.querySelectorAll('.arch-tab').forEach(b => b.classList.toggle('active', b === btn));
+                renderGroups();
+            });
         });
+
+        searchInput.addEventListener('input', renderGroups);
 
         // ==========================================
         // 7. 详情与工具
         // ==========================================
         function openDetail(pkgId) {
-            const pkg = allPackages.find(p => p.id === pkgId);
-            if (!pkg) return;
+            const g = allGroups.find(x => x.id === pkgId);
+            if (!g) return;
 
-            const iconHtml = `<img class="detail-icon" src="${escapeAttr(pkg.iconUrl)}" alt="" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">`;
-            const downloadBtn = pkg.downloadUrl
-                ? `<a class="detail-download-btn" href="${escapeAttr(pkg.downloadUrl)}" target="_blank" rel="noopener">下载 .deb 文件</a>`
-                : `<div class="detail-download-btn" style="opacity:0.5;pointer-events:none;">暂无可用的下载链接</div>`;
+            const cat = ARCH_CATS.find(c => c.id === currentCat) || ARCH_CATS[0];
+            const latest = g.cats[cat.id] || g.variants[0];
+            const versions = g.variants
+                .filter(v => catOf(v.arch) === cat.id)
+                .sort((a, b) => cmpVersion(b.version, a.version));
+
+            const iconHtml = `<img class="detail-icon" src="${escapeAttr(latest.iconUrl)}" alt="" onerror="this.src='${PLACEHOLDER_ICON}'; this.onerror=null;">`;
+
+            const rows = versions.map((v, i) => `
+                <a class="ver-row" href="${escapeAttr(v.downloadUrl || '#')}" ${v.downloadUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;" style="opacity:0.5;"'}>
+                    <span class="ver-num">v${escapeHtml(v.version)}${i === 0 ? '<span class="ver-badge">最新</span>' : ''}</span>
+                    <span class="ver-sub">${escapeHtml(fmtSize(v.size))}</span>
+                    <span class="ver-dl">下载</span>
+                </a>`).join('');
 
             detailSheet.innerHTML = `
                 <div class="detail-header">
                     ${iconHtml}
                     <div class="detail-title">
-                        <h2>${escapeHtml(pkg.name)}</h2>
-                        <div class="detail-id">${escapeHtml(pkg.id)}</div>
+                        <h2>${escapeHtml(latest.name || g.name)}</h2>
+                        <div class="detail-id">${escapeHtml(g.id)}</div>
                     </div>
                     <button class="detail-close" onclick="closeDetail()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                 </div>
                 <div class="detail-meta-grid">
-                    <div class="detail-meta-item"><div class="label">版本</div><div class="value">${escapeHtml(pkg.version)}</div></div>
-                    <div class="detail-meta-item"><div class="label">分类</div><div class="value">${escapeHtml(pkg.section)}</div></div>
-                    <div class="detail-meta-item"><div class="label">作者</div><div class="value">${escapeHtml(pkg.author)}</div></div>
-                    <div class="detail-meta-item"><div class="label">标识符</div><div class="value" style="font-family:ui-monospace,monospace;font-size:12px;">${escapeHtml(pkg.id)}</div></div>
+                    <div class="detail-meta-item"><div class="label">最新版本</div><div class="value">${escapeHtml(latest.version)}</div></div>
+                    <div class="detail-meta-item"><div class="label">分类</div><div class="value">${escapeHtml(g.section)}</div></div>
+                    <div class="detail-meta-item"><div class="label">架构</div><div class="value">${escapeHtml(cat.label)} · ${escapeHtml(latest.arch)}</div></div>
+                    <div class="detail-meta-item"><div class="label">作者</div><div class="value">${escapeHtml(g.author)}</div></div>
                 </div>
-                ${pkg.description ? `<div class="detail-section"><div class="section-label">描述</div><div class="section-content">${escapeHtml(pkg.description)}</div></div>` : ''}
-                ${pkg.homepage ? `<div class="detail-section"><div class="section-label">主页</div><div class="section-content"><a href="${escapeAttr(pkg.homepage)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;word-break:break-all;">${escapeHtml(pkg.homepage)}</a></div></div>` : ''}
-                ${downloadBtn}
+                ${g.description ? `<div class="detail-section"><div class="section-label">描述</div><div class="section-content">${escapeHtml(g.description)}</div></div>` : ''}
+                <div class="detail-section">
+                    <div class="section-label">版本历史 · ${escapeHtml(cat.label)}（${versions.length} 个）</div>
+                    <div class="ver-list">${rows || '<div class="section-content">该分类下没有版本</div>'}</div>
+                </div>
+                ${g.homepage ? `<div class="detail-section"><div class="section-label">主页</div><div class="section-content"><a href="${escapeAttr(g.homepage)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;word-break:break-all;">${escapeHtml(g.homepage)}</a></div></div>` : ''}
             `;
 
             detailOverlay.classList.add('active');
