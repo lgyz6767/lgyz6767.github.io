@@ -74,11 +74,11 @@
       "category": "trollstore",
       "versions": [
         {
-          "version": "1.2.0-30",
-          "buildVersion": "1.2.0-30",
-          "date": "2026-12-04",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-30_TrollStore.ipa",
-          "size": 3819196,
+          "version": "1.2.0-37",
+          "buildVersion": "1.2.0-37",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-37_TrollStore.ipa",
+          "size": 3591535,
           "minOSVersion": "15.0"
         }
       ]
@@ -94,11 +94,11 @@
       "category": "ordinary",
       "versions": [
         {
-          "version": "1.2.0-30",
-          "buildVersion": "1.2.0-30",
-          "date": "2026-12-04",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-30_WQFile.ipa",
-          "size": 3819221,
+          "version": "1.2.0-37",
+          "buildVersion": "1.2.0-37",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-37_WQFile.ipa",
+          "size": 3591529,
           "minOSVersion": "15.0"
         }
       ]
@@ -114,11 +114,11 @@
       "category": "ordinary",
       "versions": [
         {
-          "version": "1.0.0",
-          "buildVersion": "1.0.0-134",
-          "date": "2026-12-04",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile-Sandbox-iOS26.ipa",
-          "size": 1980307,
+          "version": "1.2.0-37",
+          "buildVersion": "1.2.0-37",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-37_Sandbox.ipa",
+          "size": 3591547,
           "minOSVersion": "15.0"
         }
       ]
