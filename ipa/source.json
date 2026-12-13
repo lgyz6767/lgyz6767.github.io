@@ -74,6 +74,14 @@
       "category": "trollstore",
       "versions": [
         {
+          "version": "1.2.0-39",
+          "buildVersion": "1.2.0-39",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-39_TrollStore.ipa",
+          "size": 3682926,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.2.0-38",
           "buildVersion": "1.2.0-38",
           "date": "2026-12-13",
@@ -93,6 +101,14 @@
       "tintColor": "007AFF",
       "category": "ordinary",
       "versions": [
+        {
+          "version": "1.2.0-39",
+          "buildVersion": "1.2.0-39",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_WQFile.ipa",
+          "size": 3642671,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "1.2.0-38",
           "buildVersion": "1.2.0-38",
@@ -114,11 +130,39 @@
       "category": "ordinary",
       "versions": [
         {
+          "version": "1.2.0-39",
+          "buildVersion": "1.2.0-39",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_Sandbox.ipa",
+          "size": 3642696,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.2.0-38",
           "buildVersion": "1.2.0-38",
           "date": "2026-12-13",
           "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-38_Sandbox.ipa",
           "size": 3634993,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "MT管理器·Hotd0g",
+      "bundleIdentifier": "com.lgyz.mtfile.hotdog",
+      "developerName": "lgyz",
+      "subtitle": "走 hotd0g 沙盒逃逸，不需要 App Group",
+      "localizedDescription": "MT 管理器 Hotd0g 版：后端只走 hotd0g（siriactionsd / PhotosFileProvider），不需要 App Group，适合 iOS 15 – 27.3 RC 的未越狱设备。装不上或目录空白时看「已安装应用」页里的原因。",
+      "iconURL": "https://lgyz6767.github.io/repo/ipa/icon.png",
+      "tintColor": "#0AC8B9",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2.0-39",
+          "buildVersion": "1.2.0-39",
+          "date": "2026-12-13",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_Hotd0g.ipa",
+          "size": 3642686,
           "minOSVersion": "15.0"
         }
       ]
