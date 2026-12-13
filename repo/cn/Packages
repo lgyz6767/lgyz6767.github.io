@@ -726,3 +726,51 @@ Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
 Author: lgyz
 Name: mt 管理器
+
+Package: com.lgyz.mtfile
+Version: 1.2.0-38
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.0-38_iphoneos-arm64.deb
+Size: 3665376
+MD5sum: fafaa04422bf0243ea2671def29f0e15
+SHA1: da2c836d1df359723f945940ebafdab37b0181e1
+SHA256: 87ff2d3aa0138678792ade78177d96efe78718a40f690ffee26d54996f944447
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器
+
+Package: com.lgyz.mtfile
+Version: 1.2.0-38
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.0-38_iphoneos-arm64e.deb
+Size: 3714856
+MD5sum: 838cb789dddb5ae9d69109987c8f6819
+SHA1: 9acc1f223efd3354a575489d9f4b88d3898db5f3
+SHA256: 2abd4b5a2a25d468869010c5987325df8d16503a4dc64177bc83fd11562be8a5
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器（roothide）
+
+Package: com.lgyz.mtfile
+Version: 1.2.0-38
+Architecture: iphoneos-arm
+Maintainer: lgyz
+Depends: firmware (>= 12.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.0-38_iphoneos-arm.deb
+Size: 3645670
+MD5sum: 938b14ea8690e80e1ba6f4f49e49ef0d
+SHA1: 5de5107a25a40d10392577d7ecdc7c8fd8ab23bb
+SHA256: 1b88c1df514f86f40482baf2494446527f40f7dfa655f89cdb4281195c786e43
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器
