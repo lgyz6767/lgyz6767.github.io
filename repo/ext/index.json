@@ -2,6 +2,20 @@
   "name": "MTFile 扩展市场",
   "extensions": [
     {
+      "id": "com.lgyz.mt.ext.avplayer",
+      "name": "AV 播放器 + 格式转换",
+      "version": "1.1.0",
+      "author": "lgyz",
+      "description": "内置 FFmpeg 6.1.1：MKV/AVI/RMVB/WMV/FLV/OGV/ASF/MXF/DV 等封装自动换封装或硬件转码后播放，APE/WV/TTA/MPC/DSF/RA 等冷门音频同样支持；「打开方式…」里带格式转换器（MP4/MOV/MKV/AVI/GIF/M4A/WAV/FLAC/Opus/首帧截图）。完全离线。",
+      "category": "播放器",
+      "icon": "play.rectangle.fill",
+      "iconImage": "icon.png",
+      "size": 3808207,
+      "sha256": "3d7ebd286d30c5b972396b2e392546ea3628087ed009cda4359d0d5bb014a7c9",
+      "download": "com.lgyz.mt.ext.avplayer/MTAVPlayerExt.mtextra",
+      "format": "mtextra"
+    },
+    {
       "id": "com.lgyz.mtext.luademo",
       "name": "Lua 扩展示例",
       "version": "1.0.0",
