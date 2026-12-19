@@ -21,8 +21,16 @@
     "switch": "#glassAlways（glass.switch，常驻 subtle）"
   },
   "exceptions": {
-    ".arch-tabs": { "highlight": false, "opacity": 0.6, "reason": "两行文字加计数的标签，选中态继续由原 CSS .arch-tab.active 负责，避免裁切文字层重影" },
-    ".nav-circle": { "appearance": "persistent", "reflection": "crystal", "reason": "详情页返回与更多浮在头图上，静止时也要看得出是玻璃" }
+    ".arch-tabs": {
+      "highlight": false,
+      "opacity": 0.6,
+      "reason": "两行文字加计数的标签，选中态继续由原 CSS .arch-tab.active 负责，避免裁切文字层重影"
+    },
+    ".nav-circle": {
+      "appearance": "persistent",
+      "reflection": "crystal",
+      "reason": "详情页返回与更多浮在头图上，静止时也要看得出是玻璃"
+    }
   },
   "keep_tint": [
     "玻璃常驻时组件会去掉自身底色（.qg-host.qg-button:not(.qg-bare){background:transparent}），已在 glass.css 之后另写 style，用 .qg-host.qg-button 提高权重保留 .add-btn(.sileo/.zebra/.saily)、.btn-get、.icon-btn.translated、.nav-circle 的底色，避免白字压在浅玻璃上"
@@ -33,5 +41,12 @@
     "挂载时机": "window.qgMount(root) 在 renderGroups / 详情渲染 / 弹窗渲染之后调用，并销毁已脱离文档的实例",
     "开关": "#glassAlways 的 change 事件里 glass.configure({appearance})，其它业务逻辑不受影响"
   },
-  "removal": "删掉 index.html 里的 glass/*.js 引用、启动脚本、.glass-setting 区块、glass/ 目录与 --qg-radius／底色保留规则；恢复 pointerdown 波纹目标选择器即可回到原样式"
+  "removal": "删掉 index.html 里的 glass/*.js 引用、启动脚本、.glass-setting 区块、glass/ 目录与 --qg-radius／底色保留规则；恢复 pointerdown 波纹目标选择器即可回到原样式",
+  "detail_nav": {
+    "背景": "滚动后 .sheet-nav.scrolled 背景透明、无阴影（原先那条 rgba(255,255,255,.97)+blur 的白色底栏已删除）",
+    "中间图标": "底栏没了以后小图标会压在标题上，滚动态直接隐藏 .nav-icon",
+    "下载键": "浮钮里的「下载 deb」等头部那颗滚出顶部（.sheet-nav.scrolled.get-out）才出现，避免两颗叠在一起",
+    "触屏滚动": ".qg-host.qg-button 设 touch-action:pan-y pinch-zoom；bootstrap 里另有纵向手势守卫（dy>8 且 dy>dx*1.3 时 cancel 玻璃形变，把这次触摸还给页面滚动）",
+    "返回圆钮": "滚动后半透明白 rgba(255,255,255,.88) + 双阴影，保证压住正文时仍看得清"
+  }
 }
