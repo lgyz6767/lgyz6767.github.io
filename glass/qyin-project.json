@@ -11,8 +11,9 @@
   "defaults": {
     "reflection": "subtle",
     "appearance": "interaction 或 persistent（由开关决定）",
-    "quality": "light",
-    "theme": "light"
+    "quality": "light（全局）；.nav-circle 局部 standard",
+    "theme": "light",
+    "frost": 0
   },
   "why_light_quality": "按钮自带实色或半透明底色，取样折射会被底色盖住并冲淡品牌色，改用分层光影，仅保留按压高光与形变",
   "mount_points": {
@@ -47,6 +48,8 @@
     "中间图标": "底栏没了以后小图标会压在标题上，滚动态直接隐藏 .nav-icon",
     "下载键": "浮钮里的「下载 deb」等头部那颗滚出顶部（.sheet-nav.scrolled.get-out）才出现，避免两颗叠在一起",
     "触屏滚动": ".qg-host.qg-button 设 touch-action:pan-y pinch-zoom；bootstrap 里另有纵向手势守卫（dy>8 且 dy>dx*1.3 时 cancel 玻璃形变，把这次触摸还给页面滚动）",
-    "返回圆钮": "滚动后半透明白 rgba(255,255,255,.88) + 双阴影，保证压住正文时仍看得清"
+    "返回圆钮": "滚动后半透明白 rgba(255,255,255,.88) + 双阴影，保证压住正文时仍看得清",
+    "玻璃模糊": "全局 frost:0，磨砂关掉，玻璃保持清晰，只留边缘光影与形变",
+    "浮钮折射": "两颗圆钮单独走 quality:'standard' + refraction:1.15 + detailBackdrop（白底上按 .hero-banner 的实际矩形复绘 165deg 青绿渐变），所以按住时能真的把头像头图的颜色弯一下；实色按钮（下载、添加、翻译态）仍走分层光影，避免品牌色被取样替换"
   }
 }

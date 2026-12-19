@@ -1487,6 +1487,24 @@
         return true;
     }
 
+    // 详情页的浮钮压在头图的青绿渐变上，光学折射要取到这块颜色才不会变成白玻璃；
+    // 页面其余部分是白底，滚动后浮钮自然过渡到白色取样。
+    function detailBackdrop(ctx, b) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(b.left, b.top, b.width, b.height);
+        const hero = document.querySelector('.hero-banner');
+        if (!hero) return true;
+        const r = hero.getBoundingClientRect();
+        if (!r.width || !r.height || r.bottom <= b.top || r.top >= b.top + b.height) return true;
+        const g = ctx.createLinearGradient(r.left + r.width * 0.86, r.top, r.left + r.width * 0.14, r.bottom);
+        g.addColorStop(0, '#1B9E93');
+        g.addColorStop(0.4, '#2FB3A6');
+        g.addColorStop(1, '#62DCCB');
+        ctx.fillStyle = g;
+        ctx.fillRect(r.left, r.top, r.width, r.height);
+        return true;
+    }
+
     // 显示方式由页面上的开关决定：微光（按住才现）或静止时全部渲染
     const MODE_KEY = 'lgyz_glass_mode';
     let showAtRest = localStorage.getItem(MODE_KEY) === 'persistent';
@@ -1496,6 +1514,7 @@
         appearance: showAtRest ? 'persistent' : 'interaction',
         theme: 'light',
         quality: 'light',          // 按钮自身有实色或半透明底，取样折射会被底色盖住，改用分层光影
+        frost: 0,                  // 不要磨砂：玻璃保持清晰，只留边缘光影与形变
         backdrop: pageBackdrop,
         backgroundColor: '#F2F2F7'
     });
@@ -1504,7 +1523,11 @@
     const TABS = '.arch-tabs,.seg';
     const handles = new Set();
     // 详情页的返回与更多是浮在头图上的圆形按钮，静止时也要看得出是玻璃
-    const LOCAL = { '.nav-circle': { appearance: 'persistent', reflection: 'crystal' } };
+    // 只有浮在头图上的两颗圆钮走真折射：它们本来就是纯玻璃，取到的青绿背景是准的；
+    // 实色按钮（下载、添加、翻译态）继续走分层光影，否则会把自己那块品牌色换成背景色
+    const LOCAL = {
+        '.nav-circle': { appearance: 'persistent', reflection: 'crystal', quality: 'standard', refraction: 1.15, frost: 0, backdrop: detailBackdrop }
+    };
     const localFor = el => {
         for (const [sel, opts] of Object.entries(LOCAL)) if (el.matches(sel)) return opts;
         return {};
