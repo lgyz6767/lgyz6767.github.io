@@ -434,6 +434,9 @@
         /* 触屏上纵向滑动归页面滚动，只有横向拖动才让玻璃形变 */
         .qg-host.qg-button { touch-action: pan-y pinch-zoom; }
 
+        /* 模糊为 0：还没画过的镜片不要退回 8px 默认值 */
+        .qg-lens { --qg-blur: 0px; }
+
         /* 有实色底的主按钮：常驻显示玻璃时也保留品牌底色，避免白字压在浅玻璃上读不清 */
         .add-btn.qg-host.qg-button.sileo { background: rgba(0, 122, 255, 0.85); }
         .add-btn.qg-host.qg-button.zebra { background: rgba(88, 86, 214, 0.85); }
