@@ -50,6 +50,7 @@
     "触屏滚动": ".qg-host.qg-button 设 touch-action:pan-y pinch-zoom；bootstrap 里另有纵向手势守卫（dy>8 且 dy>dx*1.3 时 cancel 玻璃形变，把这次触摸还给页面滚动）",
     "返回圆钮": "滚动后半透明白 rgba(255,255,255,.88) + 双阴影，保证压住正文时仍看得清",
     "玻璃模糊": "全局 frost:0，磨砂关掉，玻璃保持清晰，只留边缘光影与形变",
-    "浮钮折射": "两颗圆钮单独走 quality:'standard' + refraction:1.15 + detailBackdrop（白底上按 .hero-banner 的实际矩形复绘 165deg 青绿渐变），所以按住时能真的把头像头图的颜色弯一下；实色按钮（下载、添加、翻译态）仍走分层光影，避免品牌色被取样替换"
+    "浮钮折射": "两颗圆钮单独走 quality:'standard' + refraction:1.15 + detailBackdrop（白底上按 .hero-banner 的实际矩形复绘 165deg 青绿渐变），所以按住时能真的把头像头图的颜色弯一下；实色按钮（下载、添加、翻译态）仍走分层光影，避免品牌色被取样替换",
+    "光线绘制后让位": "圆钮用 :has(.qg-lens.qg-rendered) 判断已换成光学镜片时，把自身 rgba 底色与 box-shadow 去掉，否则拖动时底色会从玻璃边缘露出成脏影；图标加 1px 投影保证头图上白箭头不飘"
   }
 }

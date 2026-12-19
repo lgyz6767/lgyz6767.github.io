@@ -434,6 +434,12 @@
         /* 触屏上纵向滑动归页面滚动，只有横向拖动才让玻璃形变 */
         .qg-host.qg-button { touch-action: pan-y pinch-zoom; }
 
+        /* 镜片一旦用光学绘制，圆钮自己的底色和投影就多余了，
+           拖动时会从玻璃边缘露出来变成一圈脏影，这里直接让位 */
+        .nav-circle.qg-host:has(.qg-lens.qg-rendered) { background: transparent !important; box-shadow: none !important; }
+        /* 头图上玻璃偏亮，白色图标加一点点投影才不会飘 */
+        .nav-circle.qg-host:has(.qg-lens.qg-rendered) svg { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.28)); }
+
         /* 模糊为 0：还没画过的镜片不要退回 8px 默认值 */
         .qg-lens { --qg-blur: 0px; }
 
