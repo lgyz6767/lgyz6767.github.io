@@ -1,0 +1,28 @@
+{
+  "skill": "qyin-liquid-glass",
+  "version": "2.0.0",
+  "platform": "web",
+  "entry": "index.html",
+  "assets": "glass/（core.js、button.js、tabs.js、glass.css；optics.js 已随包保留但当前 quality=light 不启用）",
+  "mode": "微光（低调微光）",
+  "defaults": {
+    "reflection": "subtle",
+    "appearance": "interaction",
+    "quality": "light",
+    "theme": "light"
+  },
+  "why_light_quality": "按钮自带实色或半透明底色，取样折射会被底色盖住并冲淡品牌色，改用分层光影，仅保留按压高光与形变",
+  "mount_points": {
+    "buttons": ".copy-btn, .add-btn, .refresh-btn, .status-badge, .btn-get, .nav-circle, .icon-btn, .modal-cancel",
+    "tabs": ".arch-tabs, .seg"
+  },
+  "exceptions": {
+    ".arch-tabs": { "highlight": false, "opacity": 0.6, "reason": "两行文字加计数的标签，选中态继续由原 CSS .arch-tab.active 负责，避免裁切文字层重影；整体覆盖压低一档" }
+  },
+  "original_behavior": {
+    "静态按钮与弹窗": "原有 onclick / pointerdown 波纹；已接管按压的按钮移出波纹目标列表（.package-card、.detail-download-btn、.mirror-item 仍保留波纹）",
+    "分类与分段": ".arch-tab[data-cat]、.seg button 的原 click 逻辑不变，仅补 data-qg-tab 与 aria-selected 供连续栏读取选中态",
+    "挂载时机": "window.qgMount(root) 在 renderGroups / 详情渲染 / 弹窗渲染之后调用，并销毁已脱离文档的实例"
+  },
+  "removal": "删掉 index.html 中的 glass/*.js 引用、启动脚本、glass/ 目录与相关 --qg-radius 规则；恢复 pointerdown 波纹的目标选择器即可回到原样式"
+}

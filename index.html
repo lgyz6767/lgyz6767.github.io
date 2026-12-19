@@ -396,7 +396,23 @@
         }
         .arch-tab .arch-count { font-size: 10.5px; opacity: 0.55; margin-left: 2px; }
     
+        /* ========== 青音微光玻璃（Qyin Liquid Glass 2.0） ========== */
+        .copy-btn, .refresh-btn { --qg-radius: 8px; }
+        .add-btn { --qg-radius: 14px; }
+        .status-badge { --qg-radius: 6px; }
+        .btn-get { --qg-radius: 999px; }
+        .modal-cancel { --qg-radius: 12px; }
+        .nav-circle, .icon-btn { --qg-radius: 50%; }
+        .arch-tabs { --qg-radius: 12px; }
+        .arch-tab { --qg-radius: 9px; }
+        .seg { --qg-radius: 10px; }
+        .seg > button { --qg-radius: 8px; }
+        /* 玻璃已接管按压反馈的控件，不再叠加缩放/底色 */
+        .add-btn.qg-host:active { transform: none; }
+        .status-badge.qg-host:active { transform: none; }
+        .copy-btn.qg-host:active, .refresh-btn.qg-host:active { background: transparent; }
     </style>
+    <link rel="stylesheet" href="glass/glass.css">
 </head>
 <body>
 
@@ -468,9 +484,9 @@
     </div>
 
     <div class="arch-tabs" id="archTabs">
-        <button class="arch-tab active" data-cat="rootless"><span class="arch-label">rootless<span class="arch-count" id="cntRootless"></span></span><span class="arch-sub">arm64</span></button>
-        <button class="arch-tab" data-cat="rootful"><span class="arch-label">rootful<span class="arch-count" id="cntRootful"></span></span><span class="arch-sub">arm</span></button>
-        <button class="arch-tab" data-cat="roothide"><span class="arch-label">roothide<span class="arch-count" id="cntRoothide"></span></span><span class="arch-sub">arm64e</span></button>
+        <button class="arch-tab active" data-cat="rootless" data-qg-tab aria-selected="true"><span class="arch-label">rootless<span class="arch-count" id="cntRootless"></span></span><span class="arch-sub">arm64</span></button>
+        <button class="arch-tab" data-cat="rootful" data-qg-tab aria-selected="false"><span class="arch-label">rootful<span class="arch-count" id="cntRootful"></span></span><span class="arch-sub">arm</span></button>
+        <button class="arch-tab" data-cat="roothide" data-qg-tab aria-selected="false"><span class="arch-label">roothide<span class="arch-count" id="cntRoothide"></span></span><span class="arch-sub">arm64e</span></button>
     </div>
 
     <div class="package-list" id="packageList">
@@ -599,7 +615,7 @@
         // ==========================================
         document.addEventListener('pointerdown', function(e) {
             // 加入 .mirror-item
-            const target = e.target.closest('.add-btn, .package-card, .detail-download-btn, .refresh-btn, .copy-btn, .status-badge, .mirror-item');
+            const target = e.target.closest('.package-card, .detail-download-btn, .mirror-item');
             if (!target) return;
 
             const rect = target.getBoundingClientRect();
@@ -610,8 +626,7 @@
 
             const ripple = document.createElement('span');
             let rippleType = 'light-ripple';
-            if (target.classList.contains('package-card') || target.classList.contains('refresh-btn') || target.classList.contains('mirror-item')) rippleType = 'dark-ripple';
-            if (target.classList.contains('status-badge')) rippleType = 'blue-ripple';
+            if (target.classList.contains('package-card') || target.classList.contains('mirror-item')) rippleType = 'dark-ripple';
             
             ripple.className = `ripple ${rippleType}`;
             ripple.style.width = ripple.style.height = `${diameter}px`;
@@ -1008,6 +1023,7 @@
 
             const catLabel = ARCH_CATS.find(c => c.id === currentCat).label;
             countEl.textContent = q ? `找到 ${groups.length} 个结果` : `${groups.length} 个包 · ${catLabel}`;
+            window.qgMount && window.qgMount(listEl);
         }
 
         function updateTabCounts() {
@@ -1019,7 +1035,11 @@
         document.querySelectorAll('.arch-tab').forEach(btn => {
             btn.addEventListener('click', () => {
                 currentCat = btn.dataset.cat;
-                document.querySelectorAll('.arch-tab').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('.arch-tab').forEach(b => {
+                    const on = b === btn;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
                 renderGroups();
             });
         });
@@ -1086,8 +1106,8 @@
                 </div>
 
                 <div class="tabs">
-                    <button class="tab active" onclick="switchTab(this,'tabDetail')">详情</button>
-                    <button class="tab" onclick="switchTab(this,'tabVersions')">版本历史</button>
+                    <button class="tab active" data-qg-tab aria-selected="true" onclick="switchTab(this,'tabDetail')">详情</button>
+                    <button class="tab" data-qg-tab aria-selected="false" onclick="switchTab(this,'tabVersions')">版本历史</button>
                 </div>
 
                 <div class="tab-panel" id="tabDetail">
@@ -1126,6 +1146,7 @@
             const nav = document.getElementById('sheetNav');
             detailSheet.onscroll = () => nav.classList.toggle('scrolled', detailSheet.scrollTop > 60);
 
+            window.qgMount && window.qgMount(detailSheet);
             detailOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
             detailSheet.scrollTop = 0;
@@ -1133,7 +1154,11 @@
         }
 
         function switchTab(btn, panelId) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+            document.querySelectorAll('.tab').forEach(t => {
+                const on = t === btn;
+                t.classList.toggle('active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
             ['tabDetail', 'tabVersions'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.hidden = (id !== panelId);
@@ -1252,6 +1277,7 @@
         function showModal(html) {
             const m = ensureModal();
             document.getElementById('modalCard').innerHTML = html;
+            window.qgMount && window.qgMount(document.getElementById('modalCard'));
             requestAnimationFrame(() => m.classList.add('show'));
         }
         function closeModal() { if (modalEl) modalEl.classList.remove('show'); }
@@ -1280,14 +1306,17 @@
                 <div class="modal-title">添加软件源</div>
                 <div class="modal-sub">选一个包管理器。镜像源经 gh-proxy 中转，国内下载更快、不易中断；原版直连 GitHub Pages。</div>
                 <div class="seg">
-                    <button class="${srcSheetMode === 'mirror' ? 'on' : ''}" onclick="setSourceSheetMode('mirror')">镜像源 /repo/cn/</button>
-                    <button class="${srcSheetMode === 'plain' ? 'on' : ''}" onclick="setSourceSheetMode('plain')">原版 /repo/</button>
+                    <button class="${srcSheetMode === 'mirror' ? 'on' : ''}" data-qg-tab aria-selected="${srcSheetMode === 'mirror' ? 'true' : 'false'}" onclick="setSourceSheetMode('mirror')">镜像源 /repo/cn/</button>
+                    <button class="${srcSheetMode === 'plain' ? 'on' : ''}" data-qg-tab aria-selected="${srcSheetMode === 'plain' ? 'true' : 'false'}" onclick="setSourceSheetMode('plain')">原版 /repo/</button>
                 </div>
                 ${rows}
                 <div class="modal-sub" style="margin-top:10px;">当前地址：<span style="color:var(--text-main);word-break:break-all;">${base}</span></div>
                 <button class="modal-cancel" onclick="closeModal()">取消</button>`;
             const card = document.getElementById('modalCard');
-            if (card && modalEl && modalEl.classList.contains('show')) card.innerHTML = html;
+            if (card && modalEl && modalEl.classList.contains('show')) {
+                card.innerHTML = html;
+                window.qgMount && window.qgMount(card);
+            }
             else showModal(html);
         }
 
@@ -1371,5 +1400,74 @@
         }
         loadPackages(false, currentMirrorIndex, false);
     </script>
+<!-- 青音液态玻璃 2.0 · 微光（reflection: subtle / appearance: interaction） -->
+<script src="glass/core.js"></script>
+<script src="glass/optics.js"></script>
+<script src="glass/button.js"></script>
+<script src="glass/tabs.js"></script>
+<script>
+(function () {
+    const glass = window.QyinGlass;
+    if (!glass) return;
+
+    // 页面背景是固定的纯色 + 两层径向渐变；按视口复绘一份给玻璃取样，
+    // 这样按住时的折射与周围背景一致，而不是凭空猜一个颜色。
+    function pageBackdrop(ctx, b) {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        ctx.fillStyle = '#F2F2F7';
+        ctx.fillRect(b.left, b.top, b.width, b.height);
+        const glows = [
+            [vw * 0.15, vh * 0.50, '0, 122, 255'],
+            [vw * 0.85, vh * 0.30, '88, 86, 214']
+        ];
+        for (const [cx, cy, rgb] of glows) {
+            const far = Math.max(
+                Math.hypot(cx, cy), Math.hypot(vw - cx, cy),
+                Math.hypot(cx, vh - cy), Math.hypot(vw - cx, vh - cy)
+            );
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, far * 0.4);
+            g.addColorStop(0, 'rgba(' + rgb + ', 0.08)');
+            g.addColorStop(1, 'rgba(' + rgb + ', 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(b.left, b.top, b.width, b.height);
+        }
+        return true;
+    }
+
+    glass.configure({
+        reflection: 'subtle',      // 低调微光：亮边收窄，不在静止时抢视线
+        appearance: 'interaction', // 静止保留原样式，按住才浮起玻璃
+        theme: 'light',
+        quality: 'light',          // 按钮自身有实色或半透明底，取样折射会被底色盖住，改用分层光影
+        backdrop: pageBackdrop,
+        backgroundColor: '#F2F2F7'
+    });
+
+    const BUTTONS = '.copy-btn,.add-btn,.refresh-btn,.status-badge,.btn-get,.nav-circle,.icon-btn,.modal-cancel';
+    const TABS = '.arch-tabs,.seg';
+    const handles = new Set();
+
+    window.qgMount = function (root) {
+        const scope = (root && root.querySelectorAll) ? root : document;
+        scope.querySelectorAll(BUTTONS).forEach(el => {
+            if (el.closest('[aria-hidden="true"]') || glass.get(el)) return;
+            handles.add(glass.button(el));
+        });
+        scope.querySelectorAll(TABS).forEach(el => {
+            if (glass.get(el)) return;
+            // 架构栏是两行文字加计数，选中态由原 CSS 负责，不再叠加裁切文字层
+            handles.add(glass.tabs(el, el.classList.contains('arch-tabs') ? { highlight: false, opacity: 0.6 } : {}));
+        });
+        // 重新渲染过的区块会留下脱离文档的实例，及时释放
+        for (const h of handles) {
+            if (!h.el.isConnected) { h.destroy(); handles.delete(h); }
+        }
+        glass.refresh();
+    };
+
+    window.qgMount(document);
+    window.addEventListener('pageshow', () => glass.refresh());
+})();
+</script>
 </body>
 </html>

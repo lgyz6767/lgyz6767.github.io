@@ -1,0 +1,18 @@
+{
+  "name": "qyin-liquid-glass",
+  "version": "2.0.0",
+  "platform": "web",
+  "components": [
+    "button",
+    "tabs"
+  ],
+  "light": false,
+  "files": {
+    "LICENSE-MIT.txt": "7f1234ce6c6ffb1c8ccf42b1e24c5595da4e3545a361da378bf13d22ad8cee56",
+    "glass.css": "d9ef28f90269f2be9474b309202a687a0c72398a9e398a576dbbc2227a56fd49",
+    "core.js": "aad423b59b3c785236e8bbf667781ef7239c34ee29a645ea121a810f85d3339e",
+    "optics.js": "a520ecdbf92cc040208baf4fc11408c011f9f2aa3fe7944593f6b88902500dfc",
+    "button.js": "a6ef50763537fd9bea988fb506e3e23082448613e529954f7691c857b490a959",
+    "tabs.js": "ebdee64a1d9ce6a5c122ad419eecfd03e02008e1a5b60f8cf541a8c187211fa4"
+  }
+}
