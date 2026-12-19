@@ -411,8 +411,35 @@
         .add-btn.qg-host:active { transform: none; }
         .status-badge.qg-host:active { transform: none; }
         .copy-btn.qg-host:active, .refresh-btn.qg-host:active { background: transparent; }
+
+
+        /* ========== 玻璃显示方式开关 ========== */
+        .glass-setting {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 14px; padding: 12px 16px; margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+        .glass-setting-title { font-size: 13.5px; font-weight: 600; color: var(--text-main); }
+        .glass-setting-sub { font-size: 12px; line-height: 1.5; color: var(--text-sub); margin-top: 2px; }
+        .glass-switch {
+            --qg-width: 52px; --qg-height: 32px;
+            --qg-accent: #1FA396; --qg-track: rgba(120, 120, 128, 0.24); --qg-rest: #FFFFFF;
+            flex: 0 0 auto; display: inline-flex; cursor: pointer;
+        }
     </style>
     <link rel="stylesheet" href="glass/glass.css">
+    <style>
+        /* 有实色底的主按钮：常驻显示玻璃时也保留品牌底色，避免白字压在浅玻璃上读不清 */
+        .add-btn.qg-host.qg-button.sileo { background: rgba(0, 122, 255, 0.85); }
+        .add-btn.qg-host.qg-button.zebra { background: rgba(88, 86, 214, 0.85); }
+        .add-btn.qg-host.qg-button.saily { background: rgba(52, 199, 89, 0.85); }
+        .btn-get.qg-host.qg-button { background: linear-gradient(180deg, #33BBAD, #1F9D91); }
+        .btn-get.qg-host.qg-button.disabled { background: rgba(120,120,128,0.16); }
+        .icon-btn.qg-host.qg-button.translated { background: #1B9E93; }
+        .nav-circle.qg-host.qg-button { background: rgba(0, 0, 0, 0.28); }
+        .sheet-nav.scrolled .nav-circle.qg-host.qg-button { background: #FFFFFF; }
+    </style>
 </head>
 <body>
 
@@ -451,6 +478,13 @@
         </p>
     </div>
 
+    <div class="glass-setting">
+        <div>
+            <div class="glass-setting-title">静止时显示全部玻璃</div>
+            <div class="glass-setting-sub">关闭时是微光：界面保持原样，按住才浮起玻璃</div>
+        </div>
+        <label class="glass-switch"><input type="checkbox" id="glassAlways"></label>
+    </div>
 
     <div class="search-wrapper">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1405,6 +1439,8 @@
 <script src="glass/optics.js"></script>
 <script src="glass/button.js"></script>
 <script src="glass/tabs.js"></script>
+<script src="glass/track.js"></script>
+<script src="glass/switch.js"></script>
 <script>
 (function () {
     const glass = window.QyinGlass;
@@ -1434,9 +1470,13 @@
         return true;
     }
 
+    // 显示方式由页面上的开关决定：微光（按住才现）或静止时全部渲染
+    const MODE_KEY = 'lgyz_glass_mode';
+    let showAtRest = localStorage.getItem(MODE_KEY) === 'persistent';
+
     glass.configure({
         reflection: 'subtle',      // 低调微光：亮边收窄，不在静止时抢视线
-        appearance: 'interaction', // 静止保留原样式，按住才浮起玻璃
+        appearance: showAtRest ? 'persistent' : 'interaction',
         theme: 'light',
         quality: 'light',          // 按钮自身有实色或半透明底，取样折射会被底色盖住，改用分层光影
         backdrop: pageBackdrop,
@@ -1446,12 +1486,18 @@
     const BUTTONS = '.copy-btn,.add-btn,.refresh-btn,.status-badge,.btn-get,.nav-circle,.icon-btn,.modal-cancel';
     const TABS = '.arch-tabs,.seg';
     const handles = new Set();
+    // 详情页的返回与更多是浮在头图上的圆形按钮，静止时也要看得出是玻璃
+    const LOCAL = { '.nav-circle': { appearance: 'persistent', reflection: 'crystal' } };
+    const localFor = el => {
+        for (const [sel, opts] of Object.entries(LOCAL)) if (el.matches(sel)) return opts;
+        return {};
+    };
 
     window.qgMount = function (root) {
         const scope = (root && root.querySelectorAll) ? root : document;
         scope.querySelectorAll(BUTTONS).forEach(el => {
             if (el.closest('[aria-hidden="true"]') || glass.get(el)) return;
-            handles.add(glass.button(el));
+            handles.add(glass.button(el, localFor(el)));
         });
         scope.querySelectorAll(TABS).forEach(el => {
             if (glass.get(el)) return;
@@ -1464,6 +1510,18 @@
         }
         glass.refresh();
     };
+
+    // 玻璃显示方式开关：开 → 静止时渲染全部玻璃；关 → 微光，按住才现
+    const modeInput = document.getElementById('glassAlways');
+    if (modeInput) {
+        modeInput.checked = showAtRest;
+        glass.switch(modeInput, { appearance: 'persistent', reflection: 'subtle' });
+        modeInput.addEventListener('change', () => {
+            showAtRest = modeInput.checked;
+            try { localStorage.setItem(MODE_KEY, showAtRest ? 'persistent' : 'interaction'); } catch (e) {}
+            glass.configure({ appearance: showAtRest ? 'persistent' : 'interaction' });
+        });
+    }
 
     window.qgMount(document);
     window.addEventListener('pageshow', () => glass.refresh());

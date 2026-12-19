@@ -3,26 +3,35 @@
   "version": "2.0.0",
   "platform": "web",
   "entry": "index.html",
-  "assets": "glass/（core.js、button.js、tabs.js、glass.css；optics.js 已随包保留但当前 quality=light 不启用）",
-  "mode": "微光（低调微光）",
+  "assets": "glass/（core.js、button.js、tabs.js、track.js、switch.js、glass.css；optics.js 随包保留，当前 quality=light 不启用）",
+  "mode": {
+    "default": "微光（reflection:subtle + appearance:interaction），按住才浮起",
+    "switch": "首页「静止时显示全部玻璃」开关 #glassAlways，开→appearance:persistent，写入 localStorage:lgyz_glass_mode"
+  },
   "defaults": {
     "reflection": "subtle",
-    "appearance": "interaction",
+    "appearance": "interaction 或 persistent（由开关决定）",
     "quality": "light",
     "theme": "light"
   },
   "why_light_quality": "按钮自带实色或半透明底色，取样折射会被底色盖住并冲淡品牌色，改用分层光影，仅保留按压高光与形变",
   "mount_points": {
     "buttons": ".copy-btn, .add-btn, .refresh-btn, .status-badge, .btn-get, .nav-circle, .icon-btn, .modal-cancel",
-    "tabs": ".arch-tabs, .seg"
+    "tabs": ".arch-tabs, .seg",
+    "switch": "#glassAlways（glass.switch，常驻 subtle）"
   },
   "exceptions": {
-    ".arch-tabs": { "highlight": false, "opacity": 0.6, "reason": "两行文字加计数的标签，选中态继续由原 CSS .arch-tab.active 负责，避免裁切文字层重影；整体覆盖压低一档" }
+    ".arch-tabs": { "highlight": false, "opacity": 0.6, "reason": "两行文字加计数的标签，选中态继续由原 CSS .arch-tab.active 负责，避免裁切文字层重影" },
+    ".nav-circle": { "appearance": "persistent", "reflection": "crystal", "reason": "详情页返回与更多浮在头图上，静止时也要看得出是玻璃" }
   },
+  "keep_tint": [
+    "玻璃常驻时组件会去掉自身底色（.qg-host.qg-button:not(.qg-bare){background:transparent}），已在 glass.css 之后另写 style，用 .qg-host.qg-button 提高权重保留 .add-btn(.sileo/.zebra/.saily)、.btn-get、.icon-btn.translated、.nav-circle 的底色，避免白字压在浅玻璃上"
+  ],
   "original_behavior": {
-    "静态按钮与弹窗": "原有 onclick / pointerdown 波纹；已接管按压的按钮移出波纹目标列表（.package-card、.detail-download-btn、.mirror-item 仍保留波纹）",
+    "静态按钮与弹窗": "原有 onclick；已接管按压的按钮移出 pointerdown 波纹目标（.package-card、.detail-download-btn、.mirror-item 仍保留波纹）",
     "分类与分段": ".arch-tab[data-cat]、.seg button 的原 click 逻辑不变，仅补 data-qg-tab 与 aria-selected 供连续栏读取选中态",
-    "挂载时机": "window.qgMount(root) 在 renderGroups / 详情渲染 / 弹窗渲染之后调用，并销毁已脱离文档的实例"
+    "挂载时机": "window.qgMount(root) 在 renderGroups / 详情渲染 / 弹窗渲染之后调用，并销毁已脱离文档的实例",
+    "开关": "#glassAlways 的 change 事件里 glass.configure({appearance})，其它业务逻辑不受影响"
   },
-  "removal": "删掉 index.html 中的 glass/*.js 引用、启动脚本、glass/ 目录与相关 --qg-radius 规则；恢复 pointerdown 波纹的目标选择器即可回到原样式"
+  "removal": "删掉 index.html 里的 glass/*.js 引用、启动脚本、.glass-setting 区块、glass/ 目录与 --qg-radius／底色保留规则；恢复 pointerdown 波纹目标选择器即可回到原样式"
 }
