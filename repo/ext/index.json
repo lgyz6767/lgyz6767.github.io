@@ -4,14 +4,14 @@
     {
       "id": "com.lgyz.mt.ext.avplayer",
       "name": "AV 播放器 + 格式转换",
-      "version": "1.1.5",
+      "version": "1.2.0",
       "author": "lgyz",
       "description": "内置 FFmpeg 6.1.1 的播放器与格式转换扩展：常见格式 AVFoundation 直接播，MKV/AVI/RMVB/WMV/FLV/OGV/ASF/MXF 等由内置 ffmpeg 自动换封装或硬件转码后播，APE/WV/TTA/MPC/DSF 等冷门音频同样支持。「打开方式…」里还带格式转换器（MP4/MOV/MKV/AVI/GIF/M4A/WAV/FLAC/Opus/首帧截图），全部离线，不需要设备另外装 ffmpeg。",
       "category": "播放器",
       "icon": "info.circle",
       "iconImage": "icon.png",
-      "size": 3825273,
-      "sha256": "15bd4b20b4e301fd0c7d4347534ae885f3b50557bf4907753730d65be72954ff",
+      "size": 6451744,
+      "sha256": "8a91c6cb180547d23d6ce32bf4cab1aff0a6d4881f964d4714b8f427624c6079",
       "download": "com.lgyz.mt.ext.avplayer/MTAVPlayerExt.mtextra",
       "format": "mtextra"
     },
