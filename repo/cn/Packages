@@ -896,3 +896,25 @@ Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先�
  装好后，按 liquidass 接口写的插件（如 26Cam、MusicPill、Solo 等）会自动拿到
  LiquidGlass 的玻璃视图，不需要再安装 liquidass。
 Author: lgyz
+
+Package: com.lgyz.glassviews
+Name: Glass Views
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: mobilesubstrate (>= 0.9.5000) | com.opa334.ellekit, firmware (>= 15.0), preferenceloader, com.nya.liquidglass
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.glassviews_1.0.0_iphoneos-arm64.deb
+Size: 40256
+MD5sum: 42aa757fb59e33cc045594ad3834dfad
+SHA1: c9c28916a688d3cef9d996e4bade20109cf70a02
+SHA256: 7e5eaf2d020bbca512fbbf6855a2a5794a9d37186e5c4522b765fbc5a2048097
+Section: 自研
+Priority: optional
+Description: 悬浮按钮 + 一键给任意视图铺液态玻璃（全局规则，不分应用）
+ 点悬浮圆按钮弹出菜单，用「拾取视图」直接点屏幕上的任意控件，就会把它的类名
+ 加进规则列表并立刻铺上 LiquidGlass 的玻璃；规则是全局一份，所有 App 共用，
+ 不按应用分开保存。
+ .
+ 需要 LiquidGlass（com.nya.liquidglass）：先在 Sileo / Cydia / Zebra 添加源
+ https://repo.nya.lol/ 安装 LiquidGlass，再装本插件。
+Author: lgyz
