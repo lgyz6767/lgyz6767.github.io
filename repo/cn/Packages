@@ -870,3 +870,20 @@ Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
 Author: lgyz
 Name: mt 管理器
+
+Package: com.lgyz.liquidglassbridge
+Name: LiquidGlass Bridge
+Version: 1.6.3
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: mobilesubstrate (>= 0.9.5000) | com.opa334.ellekit, firmware (>= 15.0), com.nya.liquidglass
+Provides: dylv.liquidass
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.liquidglassbridge_1.6.3_iphoneos-arm64.deb
+Size: 27532
+MD5sum: 2b39e5f123dd416e865b1155d32cb309
+SHA1: 4966b64cbb1e758f37fc369a38bb8310f7b03871
+SHA256: 10abcdbf5bbcedaaa0da351e8e860ef3efcaa45f5873f9beca612cacfedd2f4f
+Section: 自研
+Priority: optional
+Description: 给依赖 liquidass 接口的插件做中间层，把玻璃视图转接到 com.nya.liquidglass 引擎
+Author: lgyz
