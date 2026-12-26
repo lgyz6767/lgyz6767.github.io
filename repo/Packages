@@ -873,17 +873,26 @@ Name: mt 管理器
 
 Package: com.lgyz.liquidglassbridge
 Name: LiquidGlass Bridge
-Version: 1.6.3
+Version: 1.6.4
 Architecture: iphoneos-arm64
 Maintainer: lgyz
 Depends: mobilesubstrate (>= 0.9.5000) | com.opa334.ellekit, firmware (>= 15.0), com.nya.liquidglass
 Provides: dylv.liquidass
-Filename: ./com.lgyz.liquidglassbridge_1.6.3_iphoneos-arm64.deb
-Size: 27532
-MD5sum: 2b39e5f123dd416e865b1155d32cb309
-SHA1: 4966b64cbb1e758f37fc369a38bb8310f7b03871
-SHA256: 10abcdbf5bbcedaaa0da351e8e860ef3efcaa45f5873f9beca612cacfedd2f4f
+Filename: ./com.lgyz.liquidglassbridge_1.6.4_iphoneos-arm64.deb
+Size: 27796
+MD5sum: 4d59c79c95abdad882e7fffa7262cc8d
+SHA1: f8bf8c6db239099784d841e6c27b6235b8b563d3
+SHA256: 516dd81cfe4d4ecac51355991f0274521ce81821300e300255ffc5710e6f07ed
 Section: 自研
 Priority: optional
-Description: 给依赖 liquidass 接口的插件做中间层，把玻璃视图转接到 com.nya.liquidglass 引擎
+Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先装 LiquidGlass）
+ 本插件只是接口桥接层，不含玻璃渲染引擎，必须配合 LiquidGlass 使用。
+ .
+ 安装步骤：
+ 1. 在 Sileo / Cydia / Zebra 里添加源 https://repo.nya.lol/
+ 2. 安装 LiquidGlass（包名 com.nya.liquidglass）并在设置里启用
+ 3. 再安装本插件，respring 生效
+ .
+ 装好后，按 liquidass 接口写的插件（如 26Cam、MusicPill、Solo 等）会自动拿到
+ LiquidGlass 的玻璃视图，不需要再安装 liquidass。
 Author: lgyz
