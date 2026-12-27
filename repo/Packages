@@ -918,3 +918,51 @@ Description: 悬浮按钮 + 一键给任意视图铺液态玻璃（全局规则�
  需要 LiquidGlass（com.nya.liquidglass）：先在 Sileo / Cydia / Zebra 添加源
  https://repo.nya.lol/ 安装 LiquidGlass，再装本插件。
 Author: lgyz
+
+Package: com.lgyz.mtfile
+Version: 1.2.2
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.2_iphoneos-arm64.deb
+Size: 4016728
+MD5sum: 1aa9b867e4233f72d1ccda0b4ee5ffe9
+SHA1: b146a204e038aa5f90f41737fa3c6bb5414a0c98
+SHA256: 82482666d11dfbeaf26a5fc859ee866d6f2bcc0ef1e01b3116894c18357c0608
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.2_iphoneos-arm64e.deb
+Size: 4016570
+MD5sum: f91ea629e8b01ce8c83cd8dc5fb533a5
+SHA1: 76ab0751e58ac8cf6530aa97adfbd245a45b9ea4
+SHA256: 996a507ad4ce3a97e6f978804e663d63cbab717a659cfd54aaee2d90f03276ac
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器（roothide） 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2
+Architecture: iphoneos-arm
+Maintainer: lgyz
+Depends: firmware (>= 12.0), dpkg
+Filename: ./com.lgyz.mtfile_1.2.2_iphoneos-arm.deb
+Size: 3998788
+MD5sum: fdb5e338228f097229b018a5c216e114
+SHA1: fd3efa801bef4dba9184b81ff9ef5bd1de8e8c7d
+SHA256: f79f1144d235136bfab223cccbd8c982ed1f19facb4a531aa90cfd4cc47c690f
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
