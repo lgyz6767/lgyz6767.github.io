@@ -74,6 +74,14 @@
       "category": "trollstore",
       "versions": [
         {
+          "version": "1.2.2",
+          "buildVersion": "1.2.2",
+          "date": "2026-12-27",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.2_TrollStore.ipa",
+          "size": 4030527,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.2.0-40",
           "buildVersion": "1.2.0-40",
           "date": "2026-12-13",
@@ -87,14 +95,6 @@
           "date": "2026-12-13",
           "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-39_TrollStore.ipa",
           "size": 3682926,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.2.0-38",
-          "buildVersion": "1.2.0-38",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-38_TrollStore.ipa",
-          "size": 3634956,
           "minOSVersion": "15.0"
         }
       ]
@@ -110,6 +110,14 @@
       "category": "ordinary",
       "versions": [
         {
+          "version": "1.2.2",
+          "buildVersion": "1.2.2",
+          "date": "2026-12-27",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.2_WQFile.ipa",
+          "size": 3979120,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.2.0-40",
           "buildVersion": "1.2.0-40",
           "date": "2026-12-13",
@@ -123,14 +131,6 @@
           "date": "2026-12-13",
           "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_WQFile.ipa",
           "size": 3642671,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.2.0-38",
-          "buildVersion": "1.2.0-38",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-38_WQFile.ipa",
-          "size": 3634968,
           "minOSVersion": "15.0"
         }
       ]
@@ -146,6 +146,14 @@
       "category": "ordinary",
       "versions": [
         {
+          "version": "1.2.2",
+          "buildVersion": "1.2.2",
+          "date": "2026-12-27",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.2_Sandbox.ipa",
+          "size": 3979132,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.2.0-40",
           "buildVersion": "1.2.0-40",
           "date": "2026-12-13",
@@ -160,14 +168,6 @@
           "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_Sandbox.ipa",
           "size": 3642696,
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.2.0-38",
-          "buildVersion": "1.2.0-38",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-38_Sandbox.ipa",
-          "size": 3634993,
-          "minOSVersion": "15.0"
         }
       ]
     },
@@ -181,6 +181,14 @@
       "tintColor": "#0AC8B9",
       "category": "utilities",
       "versions": [
+        {
+          "version": "1.2.2",
+          "buildVersion": "1.2.2",
+          "date": "2026-12-27",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.2_Hotd0g.ipa",
+          "size": 3979136,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "1.2.0-40",
           "buildVersion": "1.2.0-40",
