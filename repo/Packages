@@ -826,9 +826,9 @@ Homepage: https://repo.nya.lol/
 Icon: file:///var/jb/Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: Backports iOS 26–27 Liquid Glass (Clear, Tinted, continuous opacity) to iOS 15–18.
  .
- 搬运自来源 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
- 【注意】本插件与 liquidass 冲突：装之前请先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
- 同样与 LiquidGlass Bridge 互斥（Bridge 用 Provides: dylv.liquidass 顶替 liquidass），要用 LiquidGlass 请先卸载 Bridge。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
+ 【注意】与 liquidass 冲突：装之前先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
+ LiquidGlass Bridge（com.lgyz.liquidglassbridge）正是基于本插件、用 LiquidGlass 模拟 liquidass 的玻璃 API 给第三方插件用，二者可正常共存；装了 Bridge 就不要再装真 liquidass。
 
 Package: com.nya.liquidglass
 Name: LiquidGlass
@@ -852,9 +852,9 @@ Homepage: https://repo.nya.lol/
 Icon: file:///Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: Backports iOS 26–27 Liquid Glass (Clear, Tinted, continuous opacity) to iOS 15–18.
  .
- 搬运自来源 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
- 【注意】本插件与 liquidass 冲突：装之前请先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
- 同样与 LiquidGlass Bridge 互斥（Bridge 用 Provides: dylv.liquidass 顶替 liquidass），要用 LiquidGlass 请先卸载 Bridge。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
+ 【注意】与 liquidass 冲突：装之前先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
+ LiquidGlass Bridge（com.lgyz.liquidglassbridge）正是基于本插件、用 LiquidGlass 模拟 liquidass 的玻璃 API 给第三方插件用，二者可正常共存；装了 Bridge 就不要再装真 liquidass。
 
 Package: com.samuel.r3v4mp
 Version: 2.0.58
