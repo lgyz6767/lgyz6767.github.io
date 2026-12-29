@@ -611,3 +611,52 @@ Section: 自研
 Priority: optional
 Description: 给 Sileo 原生标签栏注入跨页连续滑动过渡（可复用的 UIKit 动画器）。
  自研。本插件没有开关项，设置页只有一句说明。
+
+
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64.deb
+Size: 4020436
+MD5sum: 73bbd03bc4045ba77ac15db4d79376a4
+SHA1: 3e220f3124f4f64b3523be0cf7fd5335cb184139
+SHA256: 9567828f0dc7e8aeb989abefa60096adf62723c3cb174d97c3df242b2d9ccb88
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64e.deb
+Size: 4020394
+MD5sum: 0ff4b4e23d57c7a5f743bb15484c32f5
+SHA1: 7d03f2745f4e73a2ea0620b456a8966b1815f4f1
+SHA256: 85e761d1af7c123a264c812f18fa3bd33debe3eabc349d755f433195a199624c
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器（roothide） 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm
+Maintainer: lgyz
+Depends: firmware (>= 12.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm.deb
+Size: 4002170
+MD5sum: c62b9ec4a78e38a4efcfbbc6e505427e
+SHA1: 844a4da20e10325efef273bce9c08956fddccab9
+SHA256: 71c501eec8fb3afad876faecd4c61f3fd1749bc5acc15d4d867c27988f23e2a5
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
