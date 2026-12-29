@@ -1,7 +1,9 @@
 Package: com.bazik1337.ios2627anims
+Name: 【汉化】iOS 27 开合动画
 Version: 1.4.7
 Architecture: iphoneos-arm64
 Maintainer: bazik1337
+Author: bazik1337 (@bazik1337)
 Installed-Size: 240
 Depends: mobilesubstrate, firmware (>= 15.0)
 Conflicts: com.bazik.codexgenie27, com.bazik.genie27
@@ -11,86 +13,71 @@ Size: 32238
 MD5sum: 71ae4939e88dd3f61ae72ce627363769
 SHA1: 358692c775e6da9ec2b3cd1294101d788eb70fd5
 SHA256: f59e0f96f122fe1dcb29c3b9085c17fb512e6cc74fb39239f8d9f0d69d323e07
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
 Homepage: https://t.me/ba31k_tweaks
-Description: iOS 27 app open and close animations. Authors: bazik1337 (Telegram @bazik1337). Channel: https://t.me/ba31k_tweaks
-Author: bazik1337 (@bazik1337)
-Name: iOS 27 Animations
+Description: iOS 27 的应用打开/关闭动画（缩放 + 透明度过渡）。
+ 搬运自 bazik1337（Telegram @ba31k_tweaks）。本插件没有设置项，简介已汉化。
 
 Package: com.blu-tek.26passcode
+Name: 【汉化】26 密码键盘
 Version: 1.0.0-56+debug
 Architecture: iphoneos-arm64
 Maintainer: blu_tek
+Author: blu_tek
 Installed-Size: 104
 Filename: ./com.blu-tek.26passcode_1.0.0-56+debug_iphoneos-arm64.deb
 Size: 15276
 MD5sum: 938199803a22b5fef3af9feb635dabd5
 SHA1: 21aed932e8dde383a547dde148ce0d11c0852f60
 SHA256: f723e6d91b4c919302ab02a4c2fa260754c451c225f8f18a1fdb29af342186d7
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Center-out zoom+bounce fly-in for the iOS 16 passcode pad
-Author: blu_tek
-Name: 26Passcode
+Description: iOS 16 锁屏密码键盘的「中心向外放大 + 弹跳」进场动画。
+ 作者 blu_tek。本插件没有设置项，简介已汉化。
 
 Package: com.blu-tek.26wave
-Version: 1.0.0-208+debug
+Name: 【汉化】26 解锁波浪
+Version: 1.0.0-208+debug+hans1
 Architecture: iphoneos-arm64
 Maintainer: blu_tek
-Installed-Size: 580
-Filename: ./com.blu-tek.26wave_1.0.0-208+debug_iphoneos-arm64.deb
-Size: 51858
-MD5sum: a240d9ad9b7e27c8a1639a31d57db2b2
-SHA1: 52146552d665cf06e81ba457bb99d35ff56ed4cc
-SHA256: 4fe931a23faef3ddec7a847e68105d677bebfa02070dcb66f2bd3c7336e6ade4
-Section: 仿iOS26、27插件（搬运）
-Priority: optional
-Description: iOS 26-style center-out unlock wave for the iOS 16 lock screen
 Author: blu_tek
-Name: 26Unlock
+Installed-Size: 580
+Filename: ./com.blu-tek.26wave_1.0.0-208+debug+hans1_iphoneos-arm64.deb
+Size: 48568
+MD5sum: 38a1dee1ec8e6c141cfab0975eea921b
+SHA1: 1f4f0e6f2507e30ba91ad41d7bd6a8c872faa6ed
+SHA256: 2ef1a1ca58d91b67a4c17d5944556854eb49585687f679a9fc8589839cbadc40
+Section: 仿iOS26、27插件（汉化）
+Priority: optional
+Description: iOS 16 锁屏上的 iOS 26 风格解锁：从中心向外扩散的波浪。
+ 作者 blu_tek。设置项已全部汉化为中文。
 
 Package: com.controlcenter26
-Version: 0.0.8a-1+debug
+Name: 【汉化】26 控制中心
+Version: 0.0.8a-1+debug+hans1
 Architecture: iphoneos-arm64
 Maintainer: Pala and Lionel
+Author: Lionel and Pala
 Installed-Size: 3788
 Depends: firmware (>= 14.0), firmware (<< 17.4), ellekit, com.opa334.ccsupport, mobilesubstrate, preferenceloader
-Filename: ./com.controlcenter26_0.0.8a-1+debug_iphoneos-arm64.deb
-Size: 702838
-MD5sum: 28f882889f8202ab07c01d14b148d7ea
-SHA1: 7484c797624631ad99d40c39f0532da3ea7681e7
-SHA256: e2b0c3fe5a2a0df0198f8bf25fde9ee3ff5a35d47a67fd49d9cb425a709329f6
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.controlcenter26_0.0.8a-1+debug+hans1_iphoneos-arm64.deb
+Size: 649664
+MD5sum: 3cb786095233834b66368ca29e27a52d
+SHA1: a0a886436a662d2f9a425cded762a6af07566935
+SHA256: 95ef1f16be860ccbd83529e827bc2ebecde0fc77da2f398a4a3cc857d95cf175
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: A tweak that makes the control center similar to that of ios 26
-Author: Lionel and Pala
-Name: controlcenter26
-
-Package: com.futur3sn0w.ccaster
-Version: 0.2.2
-Architecture: iphoneos-arm64
-Maintainer: futur3sn0w
-Installed-Size: 1616
-Depends: firmware (>= 16.0), firmware (<< 17.0), ellekit, preferenceloader
-Filename: ./com.futur3sn0w.ccaster_0.2.2_iphoneos-arm64.deb
-Size: 388642
-MD5sum: 7885101ff6cdbacc713af520e51d9f6d
-SHA1: 2775c35a0b54aad5cde5bc6ef4d7f3298e82da48
-SHA256: 818d542b6c845dda83d953dd8ddc9eb40f72f119d91bfcd8936d613fd490595f
-Section: 仿iOS26、27插件（搬运）
-Priority: optional
-Description: An iOS 18-inspired, editable Control Center experience for iOS 16.
-Author: futur3sn0w
-Icon: https://futur3sn0w.github.io/repo/icons/com.futur3sn0w.ccaster.png
-Name: CCAster
-Sileodepiction: https://futur3sn0w.github.io/repo/depictions/com.futur3sn0w.ccaster.json
+Description: 把控制中心做成 iOS 26 的样子：玻璃外观、新模块样式、开启动画、设置页改版。
+ 作者 Lionel 与 Pala。设置项已汉化；部分改动需要注销，个别开关需重新打开控制中心。
 
 Package: com.lgyz.glassviews
-Name: Glass Views
+Name: 玻璃视图（Glass Views）
 Version: 1.0.0
 Architecture: iphoneos-arm64
 Maintainer: lgyz
+Author: lgyz
+Installed-Size: 364
 Depends: mobilesubstrate (>= 0.9.5000) | com.opa334.ellekit, firmware (>= 15.0), preferenceloader, com.nya.liquidglass
 Filename: ./com.lgyz.glassviews_1.0.0_iphoneos-arm64.deb
 Size: 40256
@@ -99,20 +86,18 @@ SHA1: c9c28916a688d3cef9d996e4bade20109cf70a02
 SHA256: 7e5eaf2d020bbca512fbbf6855a2a5794a9d37186e5c4522b765fbc5a2048097
 Section: 自研
 Priority: optional
-Description: 悬浮按钮 + 一键给任意视图铺液态玻璃（全局规则，不分应用）
- 点悬浮圆按钮弹出菜单，用「拾取视图」直接点屏幕上的任意控件，就会把它的类名
- 加进规则列表并立刻铺上 LiquidGlass 的玻璃；规则是全局一份，所有 App 共用，
- 不按应用分开保存。
- .
- 需要 LiquidGlass（com.nya.liquidglass）：先在 Sileo / Cydia / Zebra 添加源
- https://repo.nya.lol/ 安装 LiquidGlass，再装本插件。
-Author: lgyz
+Description: 悬浮按钮 + 一键给任意视图铺液态玻璃（全局规则，不分应用）。
+ 点悬浮圆按钮弹出菜单，用「拾取视图」直接点屏幕上的任意控件，就会把它的类名加进规则列表并立刻铺上 LiquidGlass 的玻璃；规则全局一份，所有 App 共用。
+ 需要 LiquidGlass（com.nya.liquidglass）：先添加源 https://repo.nya.lol/ 安装 LiquidGlass，再装本插件。
+ 自研。设置项文案硬编码在二进制里（英文），暂未汉化。
 
 Package: com.lgyz.liquidglassbridge
-Name: LiquidGlass Bridge
+Name: 液态玻璃桥（LiquidGlass Bridge）
 Version: 1.6.4
 Architecture: iphoneos-arm64
 Maintainer: lgyz
+Author: lgyz
+Installed-Size: 156
 Depends: mobilesubstrate (>= 0.9.5000) | com.opa334.ellekit, firmware (>= 15.0), com.nya.liquidglass
 Provides: dylv.liquidass
 Filename: ./com.lgyz.liquidglassbridge_1.6.4_iphoneos-arm64.deb
@@ -120,420 +105,30 @@ Size: 27796
 MD5sum: 4d59c79c95abdad882e7fffa7262cc8d
 SHA1: f8bf8c6db239099784d841e6c27b6235b8b563d3
 SHA256: 516dd81cfe4d4ecac51355991f0274521ce81821300e300255ffc5710e6f07ed
-Section: 自研
+Section: 新液态玻璃插件
 Priority: optional
-Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先装 LiquidGlass）
- 本插件只是接口桥接层，不含玻璃渲染引擎，必须配合 LiquidGlass 使用。
- .
+Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先装 LiquidGlass）。本插件只是接口桥接层，不含渲染引擎，必须配合 LiquidGlass 使用。
  安装步骤：
- 1. 在 Sileo / Cydia / Zebra 里添加源 https://repo.nya.lol/
- 2. 安装 LiquidGlass（包名 com.nya.liquidglass）并在设置里启用
- 3. 再安装本插件，respring 生效
- .
- 装好后，按 liquidass 接口写的插件（如 26Cam、MusicPill、Solo 等）会自动拿到
- LiquidGlass 的玻璃视图，不需要再安装 liquidass。
-Author: lgyz
+ 1. 在 Sileo / Cydia / Zebra 添加源 https://repo.nya.lol/
+ 2. 安装 LiquidGlass（com.nya.liquidglass）并在设置里启用
+ 3. 再装本插件，注销生效
+ 装好后，按 liquidass 接口写的插件（26Cam、MusicPill、Solo 等）会自动拿到 LiquidGlass 的玻璃视图，不需要再装 liquidass。
 
 Package: com.lgyz.mtfile
-Version: 1.0.0-134
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-134_iphoneos-arm64e.deb
-Size: 1712222
-MD5sum: 5aa2ae1a9212816191f5269e54f60fbb
-SHA1: 2f8e760d7c998ec2b388791d9ae476ca62705359
-SHA256: e26a3879f18b0981cabd68e37476e05992afae072dbeea8d2ac2120c3abb6658
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器（roothide）
-Theospackage-Scheme: roothide
-
-Package: com.lgyz.mtfile
-Version: 1.0.0-139
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-139_iphoneos-arm64.deb
-Size: 1740174
-MD5sum: fd7ec33f997095de8bb8f9df43b0bd03
-SHA1: d027c399bb965ca2bb8818b2de50c87d266a21ff
-SHA256: e07ad073ad01d94a1cb3b5dd04985bbbb9f9e9716313fca0851aa3db2430b136
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.0.0-152
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-152_iphoneos-arm64e.deb
-Size: 1791082
-MD5sum: 164488644fa0680848fe101eef8cdbb2
-SHA1: 44381cf6153602293b977a49a846686f8846b4fd
-SHA256: 1bfa03139c2a125d39ecdbfefc9314afd869e72413a1239aa8bf6687ec88e67f
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.0.0-152
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-152_iphoneos-arm64.deb
-Size: 1790974
-MD5sum: dea53e985825a094a5158ad727ef0df5
-SHA1: da900c059c56c998a75a9815c5b18a226b31d4bb
-SHA256: ee5b6e2e313161870d3d6f113d9728cd21508b0fbd59e680abf1460e17a5ad0f
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.0.0-153
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-153_iphoneos-arm64e.deb
-Size: 1790996
-MD5sum: c41da958385de4a46510c975c5b9ec7d
-SHA1: 31c070567f5a0b741d320d58eb4bdbdb4ada764b
-SHA256: 3a59032b79f67d686c5d4aae51cf2d6127df70156691b38f757379b2d0abbf75
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.0.0-153
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.0.0-153_iphoneos-arm64.deb
-Size: 1791150
-MD5sum: a6c033c93241eb3b984820d7e8270fa4
-SHA1: 1be490af098aad261918f00372190ffb4a08e6cb
-SHA256: 528e4f9167f44a14c49aa7fc8cdf18a525336e763356f4ce90554d8163e0e823
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-11
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-11_iphoneos-arm64.deb
-Size: 3511000
-MD5sum: f5e2f70118f8edb911a86d574cfe7db3
-SHA1: d26878d38c5ca6a23bb043538bec13acd8f335d4
-SHA256: 87582312dc6910f27beea218614c5f93de0ec676d17a617cd793a94efef13373
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: MT 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-11
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-11_iphoneos-arm64e.deb
-Size: 3510924
-MD5sum: 634ccfc7e480f1ebc8d430168cc9edd6
-SHA1: b2a763703bb61ce8118e3da08f8567b2c8c8f718
-SHA256: 4210e3a0c5b91b7368eac5ea8b08b022ea9d6d0fc6da68db72626a4ef8ec8728
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: MT 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-30
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-30_iphoneos-arm64.deb
-Size: 3798652
-MD5sum: 492df6a9513375d68b159b6d43508d5a
-SHA1: 2df8594c8d74f2ad573db5a45df12216db28b861
-SHA256: 38e36abbb3049cf57968d3a69c651dbf6270ee3e4401ea4a6e14ad36b6dcb2a1
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: MT 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-30
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-30_iphoneos-arm64e.deb
-Size: 3798288
-MD5sum: 5abb7c8f84746a567d035ecd4def0e14
-SHA1: 232581c94eedd6981aba8a7f272130a2a23c9890
-SHA256: 07f7aac5b8445a271cddedcb732ddb77ce31a5c50639e314d1505f5c0332a0f1
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。内置压缩包引擎（zip/7z/rar/tar/gz/bz2/xz 预览与解压）、压缩面板、后台任务、下拉刷新、IPA 工具。
-Author: lgyz
-Name: MT 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-36
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64.deb
-Size: 3618352
-MD5sum: 1ddf558ccc0aa513cd025975e10783c4
-SHA1: b4183453954d20715c828fc78511689a7ab72b97
-SHA256: 7346b62154735535d409cc9c227697b1a7badafda19af8b97e1e05972f17ead5
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-36
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm64e.deb
-Size: 3667296
-MD5sum: 6a67394711932bb12518d43481386698
-SHA1: 30bad6abb80259b87500f50e1cd21bf3b6e46275
-SHA256: 11bf0b82a407e652217301539c8b525ef6e7ce956a0223584ebae76b41339b8d
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide）
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-36
+Version: 1.2.2
 Architecture: iphoneos-arm
 Maintainer: lgyz
 Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-36_iphoneos-arm.deb
-Size: 3599158
-MD5sum: e831b48b40b38f25f41b5b5b98f96233
-SHA1: 102b89bd1730c7f97e0719f22ac81e36c13143fe
-SHA256: 0698f8a744766ed722eb28afb284e78e9c7aa9b905a82a6a806d8628b35715a0
+Filename: ./com.lgyz.mtfile_1.2.2_iphoneos-arm.deb
+Size: 3998788
+MD5sum: fdb5e338228f097229b018a5c216e114
+SHA1: fd3efa801bef4dba9184b81ff9ef5bd1de8e8c7d
+SHA256: f79f1144d235136bfab223cccbd8c982ed1f19facb4a531aa90cfd4cc47c690f
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
 Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-37
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-37_iphoneos-arm64.deb
-Size: 3619372
-MD5sum: 538d82f56d13a38ab1a306681949427e
-SHA1: f16e46bd6b72419d5bd96e49b5399281e3797ae4
-SHA256: 009a292cbc20175653fbd9cfb47dad5bffe1ae76f115b934f80f9c7384f16920
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-37
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-37_iphoneos-arm64e.deb
-Size: 3668202
-MD5sum: 44218d387179911fde23a7b1aca98597
-SHA1: 91fd635d3d8a27c27264679bacaa623be302c771
-SHA256: d24db02d146f0e159f45ee03d7ff984783da3b62fce668e944032052dfc8e0b3
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide）
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-37
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-37_iphoneos-arm.deb
-Size: 3600522
-MD5sum: aae58982a360ea50b4cd46b03e6d1419
-SHA1: 080e825340d0a1c6b74168fc1b30e68b311573db
-SHA256: 3a0bb9c7b044368210fe47030c5cb0b24a625e9d0798a20c8574152a8721ec8e
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-38
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-38_iphoneos-arm64.deb
-Size: 3665376
-MD5sum: fafaa04422bf0243ea2671def29f0e15
-SHA1: da2c836d1df359723f945940ebafdab37b0181e1
-SHA256: 87ff2d3aa0138678792ade78177d96efe78718a40f690ffee26d54996f944447
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-38
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-38_iphoneos-arm64e.deb
-Size: 3714856
-MD5sum: 838cb789dddb5ae9d69109987c8f6819
-SHA1: 9acc1f223efd3354a575489d9f4b88d3898db5f3
-SHA256: 2abd4b5a2a25d468869010c5987325df8d16503a4dc64177bc83fd11562be8a5
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide）
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-38
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-38_iphoneos-arm.deb
-Size: 3645670
-MD5sum: 938b14ea8690e80e1ba6f4f49e49ef0d
-SHA1: 5de5107a25a40d10392577d7ecdc7c8fd8ab23bb
-SHA256: 1b88c1df514f86f40482baf2494446527f40f7dfa655f89cdb4281195c786e43
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-39
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-39_iphoneos-arm64.deb
-Size: 3671782
-MD5sum: e7e34fade4008a0e1f9499d2225109e4
-SHA1: 9d0e42c7efa6b492dcbead5b7b27ea6070b403fa
-SHA256: 55b0f59ec3e95f03f96c6630c1b8ef73653cc64d77ad94423b75c696773b45fc
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-39
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-39_iphoneos-arm64e.deb
-Size: 3718852
-MD5sum: 4fe5123e250bd4739132652a15c9b3d5
-SHA1: 4a3b8a94c4722b47503f56d3837be79fd1e6ba99
-SHA256: 0bd5b8a5f9c3740f8fc7c3574a12e1b32460e84c0d2fcd1ae7cab774e0739d37
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide）
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-39
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-39_iphoneos-arm.deb
-Size: 3653278
-MD5sum: 8bc39b2aea60c75a72f8a7d393b2a3a3
-SHA1: 4cf7ae5abb95564e111540e8c132d52c938c272b
-SHA256: a06b482b370e022c61d09270f1bf3a90123ee90b9d75638dbe22fe8e8dd4cd32
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-40
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-40_iphoneos-arm64.deb
-Size: 3670798
-MD5sum: 39382c03490a76ea50b33718c2103c7e
-SHA1: d4142b1f5abc199fc945b376cf39f8acfeb156f8
-SHA256: 6f581363239dd043961a1bcf86255dd9b161c3d6d181ebe17c6e4af21551eff5
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-40
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-40_iphoneos-arm64e.deb
-Size: 3718230
-MD5sum: 8ac324619310b3b8815810ebccef2234
-SHA1: b07408d90e3f48a8edfc36a68b2583d8918ae0bb
-SHA256: 45c2c49fc24824bc3ff06d7dfe6312d79269c601c8fee10603503dbe6f4fc5ad
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide）
-
-Package: com.lgyz.mtfile
-Version: 1.2.0-40
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.0-40_iphoneos-arm.deb
-Size: 3652324
-MD5sum: 7102464007c31a91f09bd7c9e7684f98
-SHA1: 8c0e4eeca98afef1969152f09f9aab791bbcc73b
-SHA256: 4231224f07316c8d5e816dedc8ec7c224f40250082bf8777fdc75bd0632d23e2
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器
+Name: mt 管理器 
 
 Package: com.lgyz.mtfile
 Version: 1.2.2
@@ -567,38 +162,24 @@ Description: 双栏深色文件管理器，交互参考 MT 管理器。
 Author: lgyz
 Name: mt 管理器（roothide） 
 
-Package: com.lgyz.mtfile
-Version: 1.2.2
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.2_iphoneos-arm.deb
-Size: 3998788
-MD5sum: fdb5e338228f097229b018a5c216e114
-SHA1: fd3efa801bef4dba9184b81ff9ef5bd1de8e8c7d
-SHA256: f79f1144d235136bfab223cccbd8c982ed1f19facb4a531aa90cfd4cc47c690f
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
-
 Package: com.lgyz.pro
+Name: LiquidAss 自定义视图
 Version: 0.1.0
 Architecture: iphoneos-arm64
 Maintainer: lgyz
+Author: lgyz
+Installed-Size: 
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), preferenceloader, dylv.liquidass (>= 0.1.1)
 Filename: ./com.lgyz.pro_0.1.0_iphoneos-arm64.deb
 Size: 223040
 MD5sum: 5a64e0ebb33d4b84eced7ffe238a9a18
 SHA1: c9b915e19fed661567159bd945377fcf21d51d01
 SHA256: 9afd71a252e14791424f15b863495784229c3af58f024f20308d55f1f794fff3
-Section: 自研
+Section: 联动 LiquidAss
 Priority: optional
-Description: Companion tweak for Liquid (Gl)ass 0.1.1 that restores the Custom Views feature removed from the official build. Inject liquid glass into any view by class name, with scope (SpringBoard / global / per-app), material presets, sampling quality, custom or adaptive mask color, adaptive corner radius, strong background clear, button animation, and a floating LG menu (class sampling, rule management, menu customization, drag). Localized in English, Chinese and Vietnamese.
-Author: lgyz
 Icon: file:///var/jb/Library/PreferenceBundles/LiquidAssCustomPrefs.bundle/icon-list.png
-Name: LiquidAss Custom Views
+Description: LiquidAss 的配套插件，把官方版本已删掉的「自定义视图」补回来：按类名给任意视图注入液态玻璃，支持作用域（SpringBoard / 全局 / 单 App）、材质预设、采样质量、自定义或自适应遮罩颜色、自适应圆角、强力背景清除、按钮动画，以及可拖动的悬浮 LG 菜单。
+ 自研。设置项文案硬编码在二进制里（英文），暂未汉化。
 
 Package: com.lgyz.w10cmd
 Version: 1.1.11
@@ -655,157 +236,165 @@ Author: lgyz6767
 Name: AndroidBack（安卓波浪返回）
 
 Package: com.mekabrine.liquidisland
-Version: 1.4.0
+Name: 【汉化】液态灵动岛
+Version: 1.4.0+hans1
 Architecture: iphoneos-arm64
 Maintainer: Meka
+Author: Meka
 Installed-Size: 424
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 16.0), preferenceloader
-Filename: ./com.mekabrine.liquidisland_1.4.0_iphoneos-arm64.deb
-Size: 30882
-MD5sum: 021add06652e4346ff370bd44b01bad9
-SHA1: 8e3635d2fa4de58683802977a340d564e97b51f1
-SHA256: 8235eb953a8551ae888b3668f392dc432b075df600d22a8eabdfeab196ace274
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.mekabrine.liquidisland_1.4.0+hans1_iphoneos-arm64.deb
+Size: 31056
+MD5sum: 362dd73727b5e184fa933fcc6729d742
+SHA1: 3831af043b78d7901751e26536c28cb5dafb8ddb
+SHA256: 542344ff5fcded39d92b728691f55663d83cd179a9d5df1a9070f994da25e4ad
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Liquid glass for active and expanded Dynamic Island states.
-Author: Meka
-Name: Liquid Island
+Description: 给灵动岛的「正在播放」和展开状态加上液态玻璃。
+ 作者 Meka。设置项已汉化。
 
 Package: com.mekabrine.moreparalax
-Version: 1.0.0
+Name: 【汉化】更强视差
+Version: 1.0.0+hans1
 Architecture: iphoneos-arm64
 Maintainer: Meka
+Author: Meka
 Installed-Size: 344
 Depends: mobilesubstrate, preferenceloader
-Filename: ./com.mekabrine.moreparalax_1.0.0_iphoneos-arm64.deb
-Size: 7140
-MD5sum: 8fd55fcf44f46455859d62e11d13be20
-SHA1: 498ee20a455d6fa654ec61cc20e798423258e562
-SHA256: 93eafd394d08d0c2b65981fb133b4ce9ce15c821fc639b003f22a4cd23fce8ad
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.mekabrine.moreparalax_1.0.0+hans1_iphoneos-arm64.deb
+Size: 7216
+MD5sum: 68dd330045bce9aaad5d80a3be1d349c
+SHA1: 5d381265ba7325a2dad51566ad5e72ea0e294b5a
+SHA256: d0c780b9798a1744ddccd811175b2877f5eb4b803b1b65f9e3515f3e7e076eb0
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Amplifies the gyroscope parallax effect on the Home Screen so icons move more when you tilt your device.
-Author: Meka
-Name: MoreParalax
+Description: 放大主屏的陀螺仪视差，倾斜手机时图标移动更明显。
+ 作者 Meka。设置项已汉化。
 
 Package: com.nano.control26
-Version: 1.2.6
+Name: 【汉化】Control26 控制中心
+Version: 1.2.6+hans1
 Architecture: iphoneos-arm64
 Maintainer: nano
+Author: nano
 Installed-Size: 1104
 Depends: mobilesubstrate, preferenceloader
+Provides: com.user.control26
 Conflicts: com.user.control26
 Replaces: com.user.control26
-Provides: com.user.control26
-Filename: ./com.nano.control26_1.2.6_iphoneos-arm64.deb
-Size: 502352
-MD5sum: db4a1b022dfbfa204b29f9b72c3cd2ec
-SHA1: 53c47b78b482ac12f958fa17fa3462e23823723d
-SHA256: 4d432dfa8f7b667c6e48257e92301c8529f7630ada9c175732dd64c9804493d4
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.nano.control26_1.2.6+hans1_iphoneos-arm64.deb
+Size: 502668
+MD5sum: 7390d9297d2fab25f65d75453b819545
+SHA1: 87905e29c0b78c07a802f3be2e0541152e03769f
+SHA256: 9b36cb9af4ea3c6690764d0b10a7ea3719e42d30400671b4eb0d8c51494eac0a
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: The iOS 26 Control Center for iOS 16: edit mode with free placement and resizing, Add a Control, up to 6 pages, big Music and Connectivity layouts, layout presets, liquid glass music module, slide to power off, drop-in opening animation and an iOS 18 style settings page. Made by nano.
-Author: nano
 Icon: file:///var/jb/usr/share/Control26/icon.png
-Name: Control26
+Description: 把 iOS 26 的控制中心搬到 iOS 16：编辑模式自由摆放与缩放、添加控制、最多 6 页、大号音乐与连接布局、布局预设、液态玻璃音乐模块、滑动关机、落下式开启动画、iOS 18 风格设置页。
+ 作者 nano。设置项已汉化。
 
 Package: com.nano.liquidlock
-Version: 1.0
+Name: 【汉化】液态锁（Face ID 动画）
+Version: 1.0+hans1
 Architecture: iphoneos-arm64
 Maintainer: nano
+Author: nano
 Installed-Size: 552
 Depends: mobilesubstrate, preferenceloader
-Filename: ./com.nano.liquidlock_1.0_iphoneos-arm64.deb
-Size: 343406
-MD5sum: e80d99ec33636f736537c415246a4718
-SHA1: 947dfec7b42e6ba736219415f3cc03f0ac2dffa5
-SHA256: 68e72df017bc9de8e6500963fb08e475b4c73551be51dd6cd48ded00ca13091b
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.nano.liquidlock_1.0+hans1_iphoneos-arm64.deb
+Size: 343540
+MD5sum: 71f42b9b7e34d494a17e1dc8f526db56
+SHA1: 2dcdd145671c8cc151aab44c384b40d3cf14fbe4
+SHA256: b5dd0fae4e411e3e9639cc31c83bd178215c277121a8e5c854defbe6ea77d297
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Animated Face ID for notched iPhones. The lock turns into a Face ID face that waits for you while Face ID looks (and on the passcode screen), curls into a spinning ring with a check when you unlock, and shakes like jelly when it does not recognize you. Made by nano.
-Author: nano
 Icon: file:///var/jb/usr/share/LiquidLock/icon.png
-Name: LiquidLock
+Description: 刘海机型上的动态 Face ID：锁图标会变成一张等你的脸，识别时看你、眨眼、张望；成功后收拢成转动的圆环画出对勾，失败则像果冻一样抖。
+ 作者 nano。设置项已汉化。
 
 Package: com.nano.messages26
-Version: 1.4.3
+Name: 【汉化】26 信息
+Version: 1.4.3+hans1
 Architecture: iphoneos-arm64
 Maintainer: nano
+Author: nano
 Installed-Size: 1508
 Depends: mobilesubstrate, preferenceloader
-Filename: ./com.nano.messages26_1.4.3_iphoneos-arm64.deb
-Size: 493882
-MD5sum: 0a41f458c6ec50d9203a9148972fd5c5
-SHA1: d1230c9b35de0177b8f5c806dc5363abf08a41ff
-SHA256: d6f8de7675e8779b30fd488c28afd4e5a75b64ee3624474618738474e518813a
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.nano.messages26_1.4.3+hans1_iphoneos-arm64.deb
+Size: 494536
+MD5sum: 0735da77e091f82f511675a434d2b5ff
+SHA1: 3127d853084492c1ffafd22ba95191eefe3c7b36
+SHA256: 1d16c6e79117e0376cf7748bfdc46a61c07dc49c1507a556d173b38a121a203e
+Section: 联动 LiquidAss
 Priority: optional
-Description: Messages redesigned in the iOS 26 Liquid Glass style: glass message bar and + app menu, bottom search pill, glass bubbles with swipe to reply, a new contact page with tabs and chat backgrounds, bubble colors, contact frames, Face ID chat lock and more.
-Author: nano
-Name: Messages26
-Sileodepiction: https://nanoonsjs.github.io/nano-repo/depictions/com.nano.messages26.json
+SileoDepiction: https://nanoonsjs.github.io/nano-repo/depictions/com.nano.messages26.json
+Description: 把「信息」重做成 iOS 26 液态玻璃风格：玻璃输入栏和 + 应用菜单、底部搜索条、玻璃气泡配滑动回复、新的联系人页标签与聊天背景、气泡配色、联系人取景框、Face ID 聊天锁等。
+ 作者 nano。设置项已汉化，含 LiquidAss 兼容开关。
 
 Package: com.nano.musicpill
-Version: 1.8
+Name: 【汉化】26 音乐胶囊
+Version: 1.8+hans1
 Architecture: iphoneos-arm64
 Maintainer: nano
+Author: nano
 Installed-Size: 1960
 Depends: mobilesubstrate, preferenceloader
+Provides: com.user.musicpill
 Conflicts: com.user.musicpill
 Replaces: com.user.musicpill
-Provides: com.user.musicpill
-Filename: ./com.nano.musicpill_1.8_iphoneos-arm64.deb
-Size: 755016
-MD5sum: 39e5bb466ec666c5659b8f28fedf76ba
-SHA1: 4583b185d76dc1c1e9db2262c852361e2457b300
-SHA256: 4b92a7e5892f5445a790b6907b1920247d487344d12fe9c1d4aa7cf020e6bd32
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.nano.musicpill_1.8+hans1_iphoneos-arm64.deb
+Size: 754040
+MD5sum: 07f4910b2edf5351687bc247f71569db
+SHA1: 1851e0ea0688a71064a73e3604655f75005b4003
+SHA256: db6d2b07be1e089b503d494f30e2677b2a85f2570ae31bf7d15de474d33e9c13
+Section: 联动 LiquidAss
 Priority: optional
-Description: Apple Music, iOS 26 style. A small glass now-playing pill (swipe to skip, scrolling title) that collapses with the tab bar, iOS 26 album, artist, search and library pages, star favorites, glass top buttons, animated album covers in the player and more. For iOS 15 and 16, every iPhone (A11 and newer). Tested on iPhone 13 Pro Max, iOS 16. Made by nano.
-Author: nano
 Icon: file:///var/jb/usr/share/MusicPill/icon.png
-Name: MusicPill
+Description: Apple Music 的 iOS 26 风格：小的玻璃「正在播放」胶囊（滑动切歌、滚动歌名）随标签栏收缩，iOS 26 专辑/艺人/搜索/资料库页、星标收藏、玻璃顶部按钮、播放器动态封面等。
+ 适用于 iOS 15/16，A11 及以上机型。作者 nano。设置项已汉化，含 LiquidAss 兼容开关。
 
 Package: com.nano.photos26
-Version: 3.4.3
+Name: 【汉化】26 照片
+Version: 3.4.3+hans1
 Architecture: iphoneos-arm64
 Maintainer: nano
+Author: nano
 Installed-Size: 844
 Depends: mobilesubstrate, preferenceloader
+Provides: com.user.photos26
 Conflicts: com.user.photos26
 Replaces: com.user.photos26
-Provides: com.user.photos26
-Filename: ./com.nano.photos26_3.4.3_iphoneos-arm64.deb
-Size: 483532
-MD5sum: 30f7590034417099ef67476623f0f9c7
-SHA1: 079830e925e614293092f3cd7d69497c65429fa7
-SHA256: 2cc94930ce07b2321f5c9aa1bc56b84e3aa4cab658944c9c2d04ba63c23fd34b
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.nano.photos26_3.4.3+hans1_iphoneos-arm64.deb
+Size: 483596
+MD5sum: c97ef5064fa9693aaa772d5daf832d07
+SHA1: 43a301330d5bd014f0d32ceafecd0b0532ca0e19
+SHA256: e4511a8b11d7cf5f5df29293be46bcfdb2bd060edee263852260ec1f280b5df1
+Section: 联动 LiquidAss
 Priority: optional
-Description: iOS 26 style Photos viewer: liquid glass buttons and a glass video player. For iOS 15 and 16, every iPhone (A11 and newer). Tested on iPhone 13 Pro Max, iOS 16. Made by nano. (Replaces PhotosGlass.)
-Author: nano
 Icon: file:///var/jb/usr/share/Photos26/icon.png
-Name: Photos26
+Description: iOS 26 风格的照片查看器：液态玻璃按钮和玻璃视频播放器。
+ 适用于 iOS 15/16，A11 及以上机型。作者 nano，可替代 PhotosGlass。设置项已汉化，含 LiquidAss 兼容开关。
 
 Package: com.ngkhoi.26home
-Version: 1.2.0-test
+Name: 【汉化】26 主屏幕
+Version: 1.2.0-test+hans1
 Architecture: iphoneos-arm64
 Maintainer: ngkhoi
+Author: ngkhoi
 Installed-Size: 29816
 Depends: mobilesubstrate
-Filename: ./com.ngkhoi.26home_1.2.0-test_iphoneos-arm64.deb
-Size: 20118976
-MD5sum: 9dd0fff1582a6dbd84a74ff9ea7a9bc4
-SHA1: ef7bb3be6993ed2f64eb71fd3dc2086a344c0eef
-SHA256: e38a13e406c06d676923b6f69a3dcd4db62c1c169be34afb1708fc6bdb17fd18
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.ngkhoi.26home_1.2.0-test+hans1_iphoneos-arm64.deb
+Size: 20601904
+MD5sum: 226e72a77c9b3040e8659bb21a8499c6
+SHA1: 04828d5d2a9889346fbf35eefade1bd00b52f6a2
+SHA256: 94c16377f757d780eafae3e0ae3aa1d6f9b5ac583e1a6d191ce390bae1cd7ebc
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: iOS 26 Homescreen customization.
-Author: ngkhoi
-Name: 26Home
+Description: iOS 26 主屏幕自定义：图标包管理、图标生成引擎（26/27 镜面高光）、透明与着色图标、例外列表等。
+ 作者 ngkhoi。设置项已汉化。
 
 Package: com.nya.liquidglass
-Name: LiquidGlass
+Name: 【汉化】液态玻璃
 Version: 0.2.34
 Architecture: iphoneos-arm64
 Maintainer: nya
@@ -820,18 +409,16 @@ Size: 1481226
 MD5sum: 41446eb29270b1a797524ad19adb8095
 SHA1: 9523a144f9374213aabcd3777bf37a506d0fb6e6
 SHA256: 11b3e7671f03fd16b670b375e26d617b3dde3029fe628a4751741341234a990f
-Section: 仿iOS26、27插件（搬运）
+Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///var/jb/Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
-Description: Backports iOS 26–27 Liquid Glass (Clear, Tinted, continuous opacity) to iOS 15–18.
- .
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
- 【注意】与 liquidass 冲突：装之前先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
- LiquidGlass Bridge（com.lgyz.liquidglassbridge）正是基于本插件、用 LiquidGlass 模拟 liquidass 的玻璃 API 给第三方插件用，二者可正常共存；装了 Bridge 就不要再装真 liquidass。
+Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致；设置项自带中文（Texts/zh-Hans.txt）。
+ 【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.nya.liquidglass
-Name: LiquidGlass
+Name: 【汉化】液态玻璃
 Version: 0.2.34
 Architecture: iphoneos-arm64e
 Maintainer: nya
@@ -846,22 +433,21 @@ Size: 1477234
 MD5sum: ff544264bbd2c7a1c29f494eaae777b8
 SHA1: f9ed467ee52d2ba6426685a68bf165527e502273
 SHA256: 32444f24318b91483845747d9794f80352069151b63b1136c356faa9fecf4023
-Section: 仿iOS26、27插件（搬运）
+Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
-Description: Backports iOS 26–27 Liquid Glass (Clear, Tinted, continuous opacity) to iOS 15–18.
- .
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致，未改 control。
- 【注意】与 liquidass 冲突：装之前先在包管理器里卸载 dylv.liquidass / com.ngkhoi.liquidass27，否则两套玻璃注入会互相打架。
- LiquidGlass Bridge（com.lgyz.liquidglassbridge）正是基于本插件、用 LiquidGlass 模拟 liquidass 的玻璃 API 给第三方插件用，二者可正常共存；装了 Bridge 就不要再装真 liquidass。
+Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致；设置项自带中文（Texts/zh-Hans.txt）。
+ 【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.samuel.r3v4mp
+Name: 【汉化】R3v4mp 设置
 Version: 2.0.58
 Architecture: iphoneos-arm64
 Maintainer: Samuel
+Author: Samuel
 Installed-Size: 11392
-Suggests: com.ngkhoi.liquidass27
 Conflicts: com.samuel.18configs
 Replaces: com.samuel.18configs
 Filename: ./com.samuel.r3v4mp_2.0.58_iphoneos-arm64.deb
@@ -869,16 +455,17 @@ Size: 9362170
 MD5sum: cafaa883b903fd42ef57e6ff61b24ce6
 SHA1: 1a8e18f82be9e0186eab3c4f8185cb6f599cc2e2
 SHA256: c3fa214e6b2eec551519468fec3714b46304d157be95a1bd977b7c1d9d0327e3
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: R3v4mp - iOS 18 / iOS 26 style Settings: banners, Apps section, redesigned pane. iOS 13 and later.
-Author: Samuel
-Name: R3v4mp
+Description: R3v4mp：iOS 18 / iOS 26 风格的设置页改造——横幅、应用分区、重新设计的面板，支持 iOS 13 及以上。
+ 作者 Samuel。设置项文案硬编码在二进制里（英文），暂未汉化。
 
 Package: com.sekoandlionel.26safari
+Name: 【汉化】26 Safari
 Version: 3.5.0
 Architecture: iphoneos-arm64
 Maintainer: Seko,lionel
+Author: Seko,lionel
 Installed-Size: 308
 Depends: mobilesubstrate
 Filename: ./com.sekoandlionel.26safari_3.5.0_iphoneos-arm64.deb
@@ -886,33 +473,35 @@ Size: 51196
 MD5sum: 6e83ac58f853751ff46b2c70c63d819d
 SHA1: 238da4d42e662c3e4742692e34e4d413bbd88f33
 SHA256: db951f144efc82ee9a72a9f86db1d299b50d96cdb5c449d1246af2d825e75b87
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: iOS 26 "Liquid Glass" style floating bars for iOS 16 Safari
-Author: Seko,lionel
-Name: 26Safari
+Description: 给 iOS 16 Safari 换上 iOS 26「液态玻璃」风格的悬浮栏。
+ 作者 Seko 与 lionel。本插件没有设置项，简介已汉化。
 
 Package: com.yourcompany.liquidsiri
-Version: 1.1.2-1+debug
+Name: 【汉化】液态 Siri
+Version: 1.1.2-1+debug+hans1
 Architecture: iphoneos-arm64
 Maintainer: Thijs mussig
+Author: Thijs mussig
 Installed-Size: 2760
 Depends: mobilesubstrate, preferenceloader
-Filename: ./com.yourcompany.liquidsiri_1.1.2-1+debug_iphoneos-arm64.deb
-Size: 963948
-MD5sum: e49ed926caddea1114d52ff28ab23234
-SHA1: 410cdd2a8e6651380f4f2e43c8a5a07bf1cfaab8
-SHA256: 3904974d9802f7d99544077e4cdb4dcb8d756a9b5dfd3b6842d22bedb07d3831
-Section: 仿iOS26、27插件（搬运）
+Filename: ./com.yourcompany.liquidsiri_1.1.2-1+debug+hans1_iphoneos-arm64.deb
+Size: 905324
+MD5sum: 7ee42ac942d18c8dfad97d957f28097f
+SHA1: fe944f8006275c67fed0968bcf4d626288ed113b
+SHA256: 00430348baead4f8072f10996c29828bf1137018b4fa8075ef856e029c7152ef
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Make your Siri look smart with Liquid Glass! Compatible with iOS 14.0 - 16.x.
-Author: Thijs mussig
-Name: LiquidSiri
+Description: 让 Siri 也变成液态玻璃风格，兼容 iOS 14.0–16.x。
+ 作者 Thijs Mussig。设置项已汉化。
 
 Package: dylv.lasymbols
+Name: 【汉化】LA 符号
 Version: 0.0.1
 Architecture: iphoneos-arm64
 Maintainer: dylv
+Author: dylv
 Installed-Size: 380
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
 Filename: ./dylv.lasymbols_0.0.1_iphoneos-arm64.deb
@@ -920,16 +509,17 @@ Size: 25764
 MD5sum: b5234ad2c29f7ade3997b654e1083f8a
 SHA1: b39fa9bc129ecacb55c57fa77b436ad22e709191
 SHA256: c5a1f6df05e7506b9843abb02ac70dec9d2108af3b74ec0796eaf242c411ad9a
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: Los Angeles Symbols brings iOS 26 SF Symbols to older iOS versions.
-Author: dylv
-Name: LASymbols
+Description: 把 iOS 26 的 SF Symbols 带到旧系统。
+ 作者 dylv（LiquidAss 作者）。设置项文案硬编码在二进制里（英文），暂未汉化。
 
 Package: dylv.liquidass
+Name: 【汉化】LiquidAss 液态玻璃
 Version: 0.1.2t+r2
 Architecture: iphoneos-arm
 Maintainer: dylv
+Author: dylv
 Installed-Size: 11064
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 13.0), firmware (<< 26.0), preferenceloader, com.opa334.libsandy (>= 1.1.6)
 Conflicts: dylv.blurless, com.ngkhoi.liquidass27
@@ -939,17 +529,19 @@ Size: 4269462
 MD5sum: 9c969e6a3c432dc8632c5ca61f0aa764
 SHA1: 5e9a4b36bd12b1caf9161b570ab29bd03b51b79e
 SHA256: 8c8ce06317b4331e52d4a5d525c77f06da2ae11f7b38693aed2b258300f4ade7
-Section: 仿iOS26、27插件（搬运）
+Section: LiquidAss 系
 Priority: optional
-Description: next level diarrhea
-Author: dylv
 Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
-Name: Liquid (Gl)ass
+Description: LiquidAss：给系统和第三方界面铺液态玻璃的底层插件（也是液态玻璃桥模拟的上游 API）。
+ 作者 dylv。设置项自带中文（zh-Hans）。
+ 注意：与 LiquidGlass 二选一，两套玻璃注入同时生效会互相打架。
 
 Package: dylv.liquidass
+Name: 【汉化】LiquidAss 液态玻璃
 Version: 0.1.2t+r2
 Architecture: iphoneos-arm64
 Maintainer: dylv
+Author: dylv
 Installed-Size: 10744
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 13.0), firmware (<< 26.0), preferenceloader, com.opa334.libsandy (>= 1.1.6)
 Conflicts: dylv.blurless, com.ngkhoi.liquidass27
@@ -959,17 +551,19 @@ Size: 4136654
 MD5sum: 3edcec91093ba77767a54dbb3f630a68
 SHA1: 95f2991a26c1284db43058f8d285d13bc18ae8cf
 SHA256: 0e84a274899bdff995906bb5a1cf7955422b7d435152dce469b0e5ba63c28e28
-Section: 仿iOS26、27插件（搬运）
+Section: LiquidAss 系
 Priority: optional
-Description: next level diarrhea
-Author: dylv
 Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
-Name: Liquid (Gl)ass
+Description: LiquidAss：给系统和第三方界面铺液态玻璃的底层插件（也是液态玻璃桥模拟的上游 API）。
+ 作者 dylv。设置项自带中文（zh-Hans）。
+ 注意：与 LiquidGlass 二选一，两套玻璃注入同时生效会互相打架。
 
 Package: moe.waru.soko
+Name: 【汉化】26 锁屏小组件
 Version: 1.0.0
 Architecture: iphoneos-arm64
 Maintainer: waruhachi
+Author: waruhachi
 Installed-Size: 464
 Depends: firmware (>= 16.0), firmware (<< 19.0), mobilesubstrate (>= 0.9.5000)
 Filename: ./moe.waru.soko_1.0.0_iphoneos-arm64.deb
@@ -977,11 +571,10 @@ Size: 54140
 MD5sum: ac9d9c74f6986276ea7d0cf893189edf
 SHA1: e628f08c74a7883232fec831144295f250b8fb74
 SHA256: 8d378669b88d0c651105fdaf8b3447bb97a05e2bc1d195dc9225fcf0c0b0c781
-Section: 仿iOS26、27插件（搬运）
+Section: 仿iOS26、27插件（汉化）
 Priority: optional
-Description: iOS 26 style Lock Screen widgets
-Author: waruhachi
-Name: Soko
+Description: iOS 26 风格的锁屏小组件。
+ 作者 waruhachi。本插件没有设置项，简介已汉化。
 
 Package: wiki.lgyz.lsposed
 Version: 0.1.0
@@ -1002,19 +595,19 @@ Author: lgyz6767
 Name: LSPosed
 
 Package: wiki.lgyz.lstabsileo
-Version: 0.6.7
+Name: LS 底栏滑动 for Sileo
+Version: 0.6.7+hans1
 Architecture: iphoneos-arm64
 Maintainer: lgyz6767
+Author: lgyz6767
 Installed-Size: 268
 Depends: mobilesubstrate, preferenceloader
-Filename: ./wiki.lgyz.lstabsileo_0.6.7_iphoneos-arm64.deb
-Size: 27880
-MD5sum: 1c2e2e955de1a810585bbd938a1b25f1
-SHA1: 5d8f684560cedb8bb0917965547cc7cdc0d1fcb8
-SHA256: 04f08ca670a6b96a920e514274dbde6aa6967ceaf4a91541c832d66a5aac73d2
+Filename: ./wiki.lgyz.lstabsileo_0.6.7+hans1_iphoneos-arm64.deb
+Size: 27964
+MD5sum: 181c035766630398b1df37b939e86bb8
+SHA1: 0f0d08d43235dd93f9f7cd6b1b34fbf89e558769
+SHA256: 3e02ada651d122b85b0cc7e91fe8311994aa3f6197973f94bac6bbcc7575860e
 Section: 自研
 Priority: optional
-Description: Inject cross-page continuous slide transition into Sileo native tab bar (reusable UIKit animator).
-Tag: compatible::ios15
-Author: lgyz6767
-Name: LS Tab Slide for Sileo
+Description: 给 Sileo 原生标签栏注入跨页连续滑动过渡（可复用的 UIKit 动画器）。
+ 自研。本插件没有开关项，设置页只有一句说明。
