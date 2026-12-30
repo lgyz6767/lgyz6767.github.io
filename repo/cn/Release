@@ -6,20 +6,20 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: 自研&搬运插件源 (cn mirror)
-Date: Tue, 29 Dec 2026 15:48:14 GMT
+Date: Wed, 30 Dec 2026 14:42:45 GMT
 MD5Sum:
- bdd380a931aed7b60c280db9e288f0d4            30273 Packages
- 967c9efe792f1e9c6dc1db7c327ccb77             9329 Packages.gz
- 12217a5917d5671811d85eef04f8ec5e             8513 Packages.bz2
+ 37547481f1411efdef27ef4fa8d4fbf0            30311 Packages
+ 29d3a4dfb8256b472c2470f78a9e355b             9365 Packages.gz
+ 541fa186429dffea07be466399d327a4             8546 Packages.bz2
 SHA1:
- 2a5a8162ababb9b0ba74a692cf4d5be733759125            30273 Packages
- 6b7d65d5814ca2660269117d467f454b24461176             9329 Packages.gz
- b8a751559e9ee03fcd55a9bc1bce5e7f509737c7             8513 Packages.bz2
+ e72396b1b06abd661f08c7ee6618997f155d054f            30311 Packages
+ 718888df387dc9e5cf07bb117ec8d30a33b4119e             9365 Packages.gz
+ 92cc6ab15720588f41dd5eb81cdb9adb4e2de982             8546 Packages.bz2
 SHA256:
- 86dd5a62264bc24ff157cca03c7097346471866b24f2c585081293256e1b6caf            30273 Packages
- 950c7ef4b91fb987000fbe8fd05cb6c5b566cca63f1a8b3e772ea7b7f0cc6617             9329 Packages.gz
- 1cc8dc7f8ed72b7df53b3ee28e4539b18624a2f4b708c4beaed21aa3fc88a63c             8513 Packages.bz2
+ b12e21985428415b265e65dce9afa365ecd12d4c62942e49ddb52896b33751af            30311 Packages
+ c45b33fe9e0fef8372bfffbb71755931717d521a5e5d7e22f6792712ed1c9008             9365 Packages.gz
+ 13ec03af7cf843acc8d0028756db4104b27546de0f6cc99e55cc63d587d92e72             8546 Packages.bz2
 SHA512:
- b346b771310e8bbeaa46f756baf9f9f1d9d92b666337bcc2117be9e43891be2c3a5bae1c62832d317abcc2d6e22164c25bffa052871650926a3b34e40b571c45            30273 Packages
- 2b993ae2f923916c56880d9aeb714d6ff17a9a25cb69776a4220041dcd57c3e4d99f77608c062e2d2be196e3b6d911c4f9d757190844da7a1cae3d2fbc0ec84d             9329 Packages.gz
- 9e4da4b65028df4e37eaa5f4a12c415db1643bd3513d95720c9e843efeac12081d5094ea0213effb4c99fe35b31bca280cc3c1fef80fdf7bafa983b32e5e5fcd             8513 Packages.bz2
+ 9a2bde869400f0ede0ab51c9b4d63088f556068022194d17f37c4016f19a23b62519b612db3182c36e8ce3776227f2f695b9ad7f3908cd7b8d218ecdab59ff33            30311 Packages
+ 7160ec1fc2e49744e739123156c8de2e94b4c0b306fee75732d215bc30018ecdf8736151645dbbce91db6424f947bd4435398961811696f1bb79f456e0e004ab             9365 Packages.gz
+ 97747f9851312533a722b89a5c1d7f98874127c800717870e3d44ba66c22ef5cb3fc80f059b48a429167c73560544c26e7aa2d311caf4841349f1960672ee430             8546 Packages.bz2

@@ -162,6 +162,54 @@ Description: 双栏深色文件管理器，交互参考 MT 管理器。
 Author: lgyz
 Name: mt 管理器（roothide） 
 
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm64
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64.deb
+Size: 4020832
+MD5sum: 1cf3052bf2dafe859cf7ac5181a1fa49
+SHA1: 661ea90fa10ce3c99a0d66367b9f682e4548ecaf
+SHA256: 382594ec396615da95f3c3a410a9a5a8a9f4090dc6971933b38ac2eb1ea2dd04
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64e.deb
+Size: 4020760
+MD5sum: b6b72fdeb46ada8411971f07a6a01a0d
+SHA1: 078b51e36a611f3bf9d36f981a0dd7aae3dde689
+SHA256: 50904b31a200e6c2d6072305be998252eb188b0e3c4410fe87ba6e3d17f55c44
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器（roothide） 
+
+Package: com.lgyz.mtfile
+Version: 1.2.2-1
+Architecture: iphoneos-arm
+Maintainer: lgyz
+Depends: firmware (>= 12.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm.deb
+Size: 4002398
+MD5sum: 6fefb2e1850238752ce91d4ff91590e4
+SHA1: 1320bb4f056f82b536aa271db66fd6ca639e890c
+SHA256: c126b98725d9a66342ce353331096bb9366810973a379e68adfa41442ad13518
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+Author: lgyz
+Name: mt 管理器 
+
 Package: com.lgyz.pro
 Name: LiquidAss 自定义视图
 Version: 0.1.0
@@ -395,50 +443,50 @@ Description: iOS 26 主屏幕自定义：图标包管理、图标生成引擎（
 
 Package: com.nya.liquidglass
 Name: 【汉化】液态玻璃
-Version: 0.2.34
+Version: 0.3.4
 Architecture: iphoneos-arm64
 Maintainer: nya
 Author: nya
-Installed-Size: 6072
+Installed-Size: 7432
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), firmware (<< 19.0), preferenceloader
 Provides: com.hitvec.liquidglass
 Conflicts: com.hitvec.liquidglass
 Replaces: com.hitvec.liquidglass
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.nya.liquidglass_0.2.34_iphoneos-arm64.deb
-Size: 1481226
-MD5sum: 41446eb29270b1a797524ad19adb8095
-SHA1: 9523a144f9374213aabcd3777bf37a506d0fb6e6
-SHA256: 11b3e7671f03fd16b670b375e26d617b3dde3029fe628a4751741341234a990f
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.nya.liquidglass_0.3.4_iphoneos-arm64.deb
+Size: 3194110
+MD5sum: 333ccfeb3e9956d47193ab9def32338e
+SHA1: cc37eee60f21fa051e1d7b2fc110cd14184f66d2
+SHA256: f4012516e3c7ea3fd3f0b83953bbdbf3f126e04ff160a454870396092e9f85e0
 Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///var/jb/Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致；设置项自带中文（Texts/zh-Hans.txt）。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.4，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
  【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.nya.liquidglass
 Name: 【汉化】液态玻璃
-Version: 0.2.34
+Version: 0.3.4
 Architecture: iphoneos-arm64e
 Maintainer: nya
 Author: nya
-Installed-Size: 6072
+Installed-Size: 7432
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), firmware (<< 19.0), preferenceloader
 Provides: com.hitvec.liquidglass
 Conflicts: com.hitvec.liquidglass
 Replaces: com.hitvec.liquidglass
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.nya.liquidglass_0.2.34_iphoneos-arm64e.deb
-Size: 1477234
-MD5sum: ff544264bbd2c7a1c29f494eaae777b8
-SHA1: f9ed467ee52d2ba6426685a68bf165527e502273
-SHA256: 32444f24318b91483845747d9794f80352069151b63b1136c356faa9fecf4023
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.nya.liquidglass_0.3.4_iphoneos-arm64e.deb
+Size: 3193274
+MD5sum: 22ec0b982b4acce3e67b9c3bb0cc5465
+SHA1: 2ed352d93a97921404a72cb8ae31c7acb0545b66
+SHA256: 38763672b74b97fe5ff4b0e149cc74a06958a49a77dc3be5c60e264377b715f7
 Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.2.34，deb 与上游逐字节一致；设置项自带中文（Texts/zh-Hans.txt）。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.4，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
  【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.samuel.r3v4mp
@@ -611,51 +659,3 @@ Section: 自研
 Priority: optional
 Description: 给 Sileo 原生标签栏注入跨页连续滑动过渡（可复用的 UIKit 动画器）。
  自研。本插件没有开关项，设置页只有一句说明。
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64.deb
-Size: 4020832
-MD5sum: 1cf3052bf2dafe859cf7ac5181a1fa49
-SHA1: 661ea90fa10ce3c99a0d66367b9f682e4548ecaf
-SHA256: 382594ec396615da95f3c3a410a9a5a8a9f4090dc6971933b38ac2eb1ea2dd04
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64e.deb
-Size: 4020760
-MD5sum: b6b72fdeb46ada8411971f07a6a01a0d
-SHA1: 078b51e36a611f3bf9d36f981a0dd7aae3dde689
-SHA256: 50904b31a200e6c2d6072305be998252eb188b0e3c4410fe87ba6e3d17f55c44
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide） 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm.deb
-Size: 4002398
-MD5sum: 6fefb2e1850238752ce91d4ff91590e4
-SHA1: 1320bb4f056f82b536aa271db66fd6ca639e890c
-SHA256: c126b98725d9a66342ce353331096bb9366810973a379e68adfa41442ad13518
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
