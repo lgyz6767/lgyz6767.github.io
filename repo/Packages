@@ -443,50 +443,50 @@ Description: iOS 26 主屏幕自定义：图标包管理、图标生成引擎（
 
 Package: com.nya.liquidglass
 Name: 【汉化】液态玻璃
-Version: 0.3.4
+Version: 0.3.10
 Architecture: iphoneos-arm64
 Maintainer: nya
 Author: nya
-Installed-Size: 7432
+Installed-Size: 8044
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), firmware (<< 19.0), preferenceloader
 Provides: com.hitvec.liquidglass
 Conflicts: com.hitvec.liquidglass
 Replaces: com.hitvec.liquidglass
-Filename: ./com.nya.liquidglass_0.3.4_iphoneos-arm64.deb
-Size: 3194110
-MD5sum: 333ccfeb3e9956d47193ab9def32338e
-SHA1: cc37eee60f21fa051e1d7b2fc110cd14184f66d2
-SHA256: f4012516e3c7ea3fd3f0b83953bbdbf3f126e04ff160a454870396092e9f85e0
+Filename: ./com.nya.liquidglass_0.3.10_iphoneos-arm64.deb
+Size: 3449052
+MD5sum: e39170f0d15e1151b9c3ac76aa1c5df3
+SHA1: 2c274e0f026fdcc41ef7246d929ae382f0be1283
+SHA256: d29f177848ce0d2e91372c18081fd970c81d4eaad67f55d521bc559086117d04
 Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///var/jb/Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.4，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.10，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
  【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.nya.liquidglass
 Name: 【汉化】液态玻璃
-Version: 0.3.4
+Version: 0.3.10
 Architecture: iphoneos-arm64e
 Maintainer: nya
 Author: nya
-Installed-Size: 7432
+Installed-Size: 8044
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0), firmware (<< 19.0), preferenceloader
 Provides: com.hitvec.liquidglass
 Conflicts: com.hitvec.liquidglass
 Replaces: com.hitvec.liquidglass
-Filename: ./com.nya.liquidglass_0.3.4_iphoneos-arm64e.deb
-Size: 3193274
-MD5sum: 22ec0b982b4acce3e67b9c3bb0cc5465
-SHA1: 2ed352d93a97921404a72cb8ae31c7acb0545b66
-SHA256: 38763672b74b97fe5ff4b0e149cc74a06958a49a77dc3be5c60e264377b715f7
+Filename: ./com.nya.liquidglass_0.3.10_iphoneos-arm64e.deb
+Size: 3448726
+MD5sum: 859382a566ccdf918be8974b0098d328
+SHA1: d8ed2c5070b83e2ac83a9f8c84e9d4b698f49fac
+SHA256: 50fac8702d61fd764f7495ba7005dede551f5e210bbdc202bc3d8908d1ecf9af
 Section: 新液态玻璃插件
 Priority: optional
 Homepage: https://repo.nya.lol/
 Icon: file:///Library/PreferenceBundles/LiquidGlassPrefs.bundle/package.png
 Description: 把 iOS 26–27 的液态玻璃（透明 / 着色 / 连续不透明度）移植到 iOS 15–18。
- 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.4，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
+ 搬运自 https://repo.nya.lol/ 的 LiquidGlass 0.3.10，deb 与上游逐字节一致（SHA256 已核对）；设置项自带中文（Texts/zh-Hans.txt）。
  【注意】与 liquidass 冲突：装前先卸 dylv.liquidass / com.ngkhoi.liquidass27。液态玻璃桥（com.lgyz.liquidglassbridge）正是基于本插件模拟 liquidass 的玻璃 API，二者可共存；装了桥就不要再装真 liquidass。
 
 Package: com.samuel.r3v4mp
