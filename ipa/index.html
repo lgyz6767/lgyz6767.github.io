@@ -295,7 +295,7 @@
                                 <span class="tag" style="background:rgba(0,0,0,0.05); color:var(--text-sub);">v${latest.version}</span>
                                 <span class="tag" style="background:rgba(0,0,0,0.05); color:var(--text-sub);">${sizeMB} MB</span>
                             </div>
-                            <a href="${finalUrl}" class="download-btn">下载 .ipa</a>
+                            <a href="${finalUrl}" class="download-btn">下载 .${(latest.downloadURL.split('.').pop() || 'ipa')}</a>
                         </div>
                     </div>
                 `;
