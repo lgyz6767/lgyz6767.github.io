@@ -115,100 +115,61 @@ Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先�
  装好后，按 liquidass 接口写的插件（26Cam、MusicPill、Solo 等）会自动拿到 LiquidGlass 的玻璃视图，不需要再装 liquidass。
 
 Package: com.lgyz.mtfile
-Version: 1.2.2
-Architecture: iphoneos-arm
-Maintainer: lgyz
-Depends: firmware (>= 12.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2_iphoneos-arm.deb
-Size: 3998788
-MD5sum: fdb5e338228f097229b018a5c216e114
-SHA1: fd3efa801bef4dba9184b81ff9ef5bd1de8e8c7d
-SHA256: f79f1144d235136bfab223cccbd8c982ed1f19facb4a531aa90cfd4cc47c690f
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2
+Name: MT 管理器
+Version: 1.2.3
 Architecture: iphoneos-arm64
 Maintainer: lgyz
+Author: lgyz
+Installed-Size: 
 Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2_iphoneos-arm64.deb
-Size: 4016728
-MD5sum: 1aa9b867e4233f72d1ccda0b4ee5ffe9
-SHA1: b146a204e038aa5f90f41737fa3c6bb5414a0c98
-SHA256: 82482666d11dfbeaf26a5fc859ee866d6f2bcc0ef1e01b3116894c18357c0608
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.3_iphoneos-arm64.deb
+Size: 4052568
+MD5sum: cbc33236b42eb11161424f1f35d30d0f
+SHA1: e040cf52710baae75b0b8c16ddcda489421bd189
+SHA256: 8d2d214354129862458c90fc73d12d1611f2028fe29787724161ebc18d641a98
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
+ .
+ 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
 
 Package: com.lgyz.mtfile
-Version: 1.2.2
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2_iphoneos-arm64e.deb
-Size: 4016570
-MD5sum: f91ea629e8b01ce8c83cd8dc5fb533a5
-SHA1: 76ab0751e58ac8cf6530aa97adfbd245a45b9ea4
-SHA256: 996a507ad4ce3a97e6f978804e663d63cbab717a659cfd54aaee2d90f03276ac
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide） 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
-Architecture: iphoneos-arm64
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64.deb
-Size: 4020832
-MD5sum: 1cf3052bf2dafe859cf7ac5181a1fa49
-SHA1: 661ea90fa10ce3c99a0d66367b9f682e4548ecaf
-SHA256: 382594ec396615da95f3c3a410a9a5a8a9f4090dc6971933b38ac2eb1ea2dd04
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
-Architecture: iphoneos-arm64e
-Maintainer: lgyz
-Depends: firmware (>= 15.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm64e.deb
-Size: 4020760
-MD5sum: b6b72fdeb46ada8411971f07a6a01a0d
-SHA1: 078b51e36a611f3bf9d36f981a0dd7aae3dde689
-SHA256: 50904b31a200e6c2d6072305be998252eb188b0e3c4410fe87ba6e3d17f55c44
-Section: 自研
-Priority: optional
-Description: 双栏深色文件管理器，交互参考 MT 管理器。
-Author: lgyz
-Name: mt 管理器（roothide） 
-
-Package: com.lgyz.mtfile
-Version: 1.2.2-1
+Name: MT 管理器
+Version: 1.2.3
 Architecture: iphoneos-arm
 Maintainer: lgyz
+Author: lgyz
+Installed-Size: 
 Depends: firmware (>= 12.0), dpkg
-Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.2-1_iphoneos-arm.deb
-Size: 4002398
-MD5sum: 6fefb2e1850238752ce91d4ff91590e4
-SHA1: 1320bb4f056f82b536aa271db66fd6ca639e890c
-SHA256: c126b98725d9a66342ce353331096bb9366810973a379e68adfa41442ad13518
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.3_iphoneos-arm.deb
+Size: 4034786
+MD5sum: dc23f16544c1961a800259c5295dde50
+SHA1: 1dffd7327525c1f4c33011c74c0d7b862bca97ce
+SHA256: 61832156d9cf7a8459c08e96a96653386b70b254d7dff25e59257ab399651e40
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
+ .
+ 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
+
+Package: com.lgyz.mtfile
+Name: MT 管理器
+Version: 1.2.3
+Architecture: iphoneos-arm64e
+Maintainer: lgyz
 Author: lgyz
-Name: mt 管理器 
+Installed-Size: 
+Depends: firmware (>= 15.0), dpkg
+Filename: https://gh-proxy.com/https://raw.githubusercontent.com/lgyz6767/lgyz6767.github.io/main/repo/com.lgyz.mtfile_1.2.3_iphoneos-arm64e.deb
+Size: 4052446
+MD5sum: f17281a8481334db03407e9451175367
+SHA1: 328ad3114e215fd3ba66070709b354e9a6b2f345
+SHA256: a3f1138499d0cd995af5f33d885854c0f5231ee31c55ef2aa92495cbcfdf6e42
+Section: 自研
+Priority: optional
+Description: 双栏深色文件管理器，交互参考 MT 管理器。
+ .
+ 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
 
 Package: com.lgyz.pro
 Name: LiquidAss 自定义视图
