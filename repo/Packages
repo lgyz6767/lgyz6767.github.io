@@ -116,60 +116,63 @@ Description: 把依赖 liquidass 的插件转接到 LiquidGlass 引擎（需先�
 
 Package: com.lgyz.mtfile
 Name: MT 管理器
-Version: 1.2.3
+Version: 1.2.4-1
 Architecture: iphoneos-arm64
 Maintainer: lgyz
 Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.3_iphoneos-arm64.deb
-Size: 4052568
-MD5sum: cbc33236b42eb11161424f1f35d30d0f
-SHA1: e040cf52710baae75b0b8c16ddcda489421bd189
-SHA256: 8d2d214354129862458c90fc73d12d1611f2028fe29787724161ebc18d641a98
+Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm64.deb
+Size: 4059588
+MD5sum: 8abff6d2b0eaa5712b957792a9c3ec7f
+SHA1: c180f6ffdf0b02eb6cd36db74483629018b0e1cc
+SHA256: ed5674ad3c70c08e5f23a4ec0c358ceb06b95cd2cecbd44c21589e1ee3a7d005
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
- 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
+ 1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
+ TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.mtfile
 Name: MT 管理器
-Version: 1.2.3
+Version: 1.2.4-1
 Architecture: iphoneos-arm
 Maintainer: lgyz
 Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 12.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.3_iphoneos-arm.deb
-Size: 4034786
-MD5sum: dc23f16544c1961a800259c5295dde50
-SHA1: 1dffd7327525c1f4c33011c74c0d7b862bca97ce
-SHA256: 61832156d9cf7a8459c08e96a96653386b70b254d7dff25e59257ab399651e40
+Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm.deb
+Size: 4041878
+MD5sum: bb043ef38581a3f923c4ed7e66cb6267
+SHA1: 7cf85dd9dc6a3d4d4bea1e2e71f9dc92548221a6
+SHA256: 5b2fd135fead8e7b7811b204b03b6248e9f8ade5b0fa4cf22f6654ea3d19a5e1
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
- 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
+ 1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
+ TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.mtfile
 Name: MT 管理器
-Version: 1.2.3
+Version: 1.2.4-1
 Architecture: iphoneos-arm64e
 Maintainer: lgyz
 Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 15.0), dpkg
-Filename: ./com.lgyz.mtfile_1.2.3_iphoneos-arm64e.deb
-Size: 4052446
-MD5sum: f17281a8481334db03407e9451175367
-SHA1: 328ad3114e215fd3ba66070709b354e9a6b2f345
-SHA256: a3f1138499d0cd995af5f33d885854c0f5231ee31c55ef2aa92495cbcfdf6e42
+Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm64e.deb
+Size: 4059384
+MD5sum: 45a8ca051445d37c45e0787a44923ab2
+SHA1: 3e3603cf220079076161a89ce0cd8860972bc1ce
+SHA256: 2f1db9895ec00c715407c7359e9250eec2545458dea8edb85237b17b2da697ab
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
- 1.2.3：修复 TrollStore 版关于页架构误显示 SANDBOX；浅色主题按 MT 官方外观重制；.tipa 与 .ipa 同等待遇（图标/查看/安装）；新增 AIO 版（worse_query+geod+hotd0g+沙盒自动选择，ipa 源提供）。
+ 1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
+ TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.pro
 Name: LiquidAss 自定义视图
