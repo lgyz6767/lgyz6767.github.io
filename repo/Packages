@@ -123,16 +123,16 @@ Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 15.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm64.deb
-Size: 4059588
-MD5sum: 8abff6d2b0eaa5712b957792a9c3ec7f
-SHA1: c180f6ffdf0b02eb6cd36db74483629018b0e1cc
-SHA256: ed5674ad3c70c08e5f23a4ec0c358ceb06b95cd2cecbd44c21589e1ee3a7d005
+Size: 4059630
+MD5sum: 397c3140a73e1b5647141c43f194e5f5
+SHA1: 660f167b489599804caaa43e51538a352fe74b88
+SHA256: d5b3fe5aeee0cfca49e04cfdd44b3647b6ada0a8e3adc0bf04a39de6feb2597a
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
  1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
- TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
+ TrollStore 版（.tipa，TrollStore 专用）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，普通侧载 .ipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.mtfile
 Name: MT 管理器
@@ -143,16 +143,16 @@ Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 12.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm.deb
-Size: 4041878
-MD5sum: bb043ef38581a3f923c4ed7e66cb6267
-SHA1: 7cf85dd9dc6a3d4d4bea1e2e71f9dc92548221a6
-SHA256: 5b2fd135fead8e7b7811b204b03b6248e9f8ade5b0fa4cf22f6654ea3d19a5e1
+Size: 4041960
+MD5sum: c02cfb7c820243f6e4a39afe6b354019
+SHA1: 40274d80b7c87b4976404f68e2c97bc2d7fe63e1
+SHA256: 6bb67152d6c61acc8ccedb50c181f3acb9a59bfe43a1e8b7ebfba8937797a551
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
  1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
- TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
+ TrollStore 版（.tipa，TrollStore 专用）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，普通侧载 .ipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.mtfile
 Name: MT 管理器
@@ -163,16 +163,16 @@ Author: lgyz
 Installed-Size: 
 Depends: firmware (>= 15.0), dpkg
 Filename: ./com.lgyz.mtfile_1.2.4-1_iphoneos-arm64e.deb
-Size: 4059384
-MD5sum: 45a8ca051445d37c45e0787a44923ab2
-SHA1: 3e3603cf220079076161a89ce0cd8860972bc1ce
-SHA256: 2f1db9895ec00c715407c7359e9250eec2545458dea8edb85237b17b2da697ab
+Size: 4059410
+MD5sum: 054c48637fa37fa86d7ffeaea60052e8
+SHA1: 25d3584f95507117de10cd9f81f3b54314e9a306
+SHA256: c2d04311e393db610a249a58b0a884e9260df78d0bbedcad8f60e02a7bb1a981
 Section: 自研
 Priority: optional
 Description: 双栏深色文件管理器，交互参考 MT 管理器。
  .
  1.2.4-1：修「搜索子目录内存一路涨、最后被系统杀」（每条扫描结果扫完即释放，不再堆在自动释放池里）；修「排版/字号调大后搜索设置项不跳到对应位置、要往下滑」（分组索引按加说明文字后的最终位置重建）；多选文件长按菜单改成安卓 MT 两列卡片面板（不再弹系统 ActionSheet）；修「显示隐藏文件」开了没效、TrollStore 版环境误显示 rootless（1.2.4 起）。
- TrollStore 版（.tipa）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，.tipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
+ TrollStore 版（.tipa，TrollStore 专用）与 AIO 漏洞版（wq+geod+hotd0g 自动选择，普通侧载 .ipa）在 IPA 源 https://lgyz6767.github.io/ipa/ 下载。
 
 Package: com.lgyz.pro
 Name: LiquidAss 自定义视图
