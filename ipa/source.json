@@ -68,69 +68,53 @@
       "bundleIdentifier": "com.lgyz.mtfile.trollstore",
       "developerName": "MTFile",
       "subtitle": "TROLLSTORE 侧载",
-      "localizedDescription": "分类：trollstore",
+      "localizedDescription": "分类：trollstore。1.2.3：修复关于页架构误显示 SANDBOX、浅色主题按官方外观重制、.tipa 与 .ipa 同等待遇。",
       "iconURL": "https://lgyz6767.github.io/repo/ipa/icons/com.lgyz.mtfile.trollstore.png",
       "tintColor": "018084",
       "category": "trollstore",
       "versions": [
         {
-          "version": "1.2.0-40",
-          "buildVersion": "1.2.0-40",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-40_TrollStore.ipa",
-          "size": 3683373,
+          "version": "1.2.3",
+          "buildVersion": "1.2.3",
+          "date": "2027-01-02",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.3_TrollStore.ipa",
+          "size": 4069410,
           "minOSVersion": "15.0"
         },
         {
-          "version": "1.2.0-39",
-          "buildVersion": "1.2.0-39",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-39_TrollStore.ipa",
-          "size": 3682926,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.2.0-38",
-          "buildVersion": "1.2.0-38",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.0-38_TrollStore.ipa",
-          "size": 3634956,
+          "version": "1.2.2-1",
+          "buildVersion": "1.2.2-1",
+          "date": "2026-12-29",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/trollstore/MTFile_1.2.2-1_TrollStore.ipa",
+          "size": 4038523,
           "minOSVersion": "15.0"
         }
       ]
     },
     {
-      "name": "WQ 文件",
+      "name": "MT 管理器（AIO）",
       "bundleIdentifier": "com.lgyz.wqfiles",
       "developerName": "MTFile",
-      "subtitle": "ORDINARY 侧载",
-      "localizedDescription": "分类：ordinary",
+      "subtitle": "侧载 IPA · 漏洞自动选择",
+      "localizedDescription": "分类：ordinary。worse_query / geod / hotd0g / 沙盒 四条路线打在一个包里，按系统版本与运行时探针自动选一条能用的；1.2.3 起为本包。",
       "iconURL": "https://lgyz6767.github.io/repo/ipa/icons/com.lgyz.wqfiles.png",
       "tintColor": "007AFF",
       "category": "ordinary",
       "versions": [
         {
-          "version": "1.2.0-40",
-          "buildVersion": "1.2.0-40",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-40_WQFile.ipa",
-          "size": 3643074,
+          "version": "1.2.3",
+          "buildVersion": "1.2.3",
+          "date": "2027-01-02",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.3_AIO.ipa",
+          "size": 4015833,
           "minOSVersion": "15.0"
         },
         {
-          "version": "1.2.0-39",
-          "buildVersion": "1.2.0-39",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-39_WQFile.ipa",
-          "size": 3642671,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.2.0-38",
-          "buildVersion": "1.2.0-38",
-          "date": "2026-12-13",
-          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.0-38_WQFile.ipa",
-          "size": 3634968,
+          "version": "1.2.2-1",
+          "buildVersion": "1.2.2-1",
+          "date": "2026-12-29",
+          "downloadURL": "https://lgyz6767.github.io/repo/ipa/ordinary/MTFile_1.2.2-1_WQFile.ipa",
+          "size": 3985486,
           "minOSVersion": "15.0"
         }
       ]
